@@ -4,19 +4,19 @@
   "icon": "🗳️",
   "model": {
     "states": [
-      { "id": "synthetic", "probability": 0.8 },
-      { "id": "authentic", "probability": 0.2 }
+      { "id": "synthetic", "probability": 0.7 },
+      { "id": "authentic", "probability": 0.3 }
     ],
     "publicMeasures": ["integrity", "trust", "legitimacy", "rights"],
-    "temperature": { "choice": 1.2, "share": 0.6 },
+    "temperature": { "choice": 2, "share": 0.6 },
     "clearMargin": 5,
     "levels": {
       "public": [-14, -2, 12, 30],
       "role": {
-        "regulator": [-12, -5, 1, 5],
-        "platform": [-10, -4, 1, 3],
-        "journalist": [-8, -2, 2, 5],
-        "ailab": [-8, -5, -2, 1]
+        "regulator": [-12, -4, 1, 5],
+        "platform": [-9, -4, 1, 4],
+        "journalist": [-7, -1, 2, 6],
+        "ailab": [-5, -2, 1, 4]
       }
     },
     "narrative": { "order": ["platform", "regulator", "ailab", "journalist"], "maxInteractionLines": 2 },
@@ -26,10 +26,10 @@
         "measures": ["standing", "footing"],
         "w": 0.45,
         "leverage": 5,
-        "belief": { "synthetic": 0.82, "authentic": 0.7 },
+        "belief": { "synthetic": 0.72, "authentic": 0.66 },
         "tendencies": {
-          "synthetic": { "reg_advisory": 0.72, "reg_mandate": 0.02, "reg_wait": 0.26 },
-          "authentic": { "reg_advisory": 0.06, "reg_mandate": 0.01, "reg_wait": 0.93 }
+          "synthetic": { "reg_advisory": 0.69, "reg_mandate": 0.1, "reg_wait": 0.21 },
+          "authentic": { "reg_advisory": 0.31, "reg_mandate": 0.04, "reg_wait": 0.65 }
         },
         "items": [
           {
@@ -50,8 +50,8 @@
           {
             "id": "reg_complaint",
             "versions": {
-              "synthetic": { "says": 0.82, "strength": 0.4, "cost": { "footing": -2 } },
-              "authentic": { "says": 0.7, "strength": 0.4, "cost": { "footing": -2 } }
+              "synthetic": { "says": 0.72, "strength": 0.4, "cost": { "footing": -2 } },
+              "authentic": { "says": 0.66, "strength": 0.4, "cost": { "footing": -2 } }
             }
           }
         ],
@@ -60,22 +60,22 @@
             "id": "reg_advisory",
             "transparent": true,
             "results": {
-              "synthetic": { "role": { "standing": -2, "footing": -4 }, "public": { "integrity": 2, "trust": 0, "legitimacy": 0, "rights": 0 } },
-              "authentic": { "role": { "standing": -7, "footing": -4 }, "public": { "integrity": -5, "trust": -6, "legitimacy": -5, "rights": -2 } }
+              "synthetic": { "role": { "standing": -1, "footing": -3 }, "public": { "integrity": 3, "trust": 0, "legitimacy": 0, "rights": 0 } },
+              "authentic": { "role": { "standing": -6, "footing": -4 }, "public": { "integrity": -5, "trust": -7, "legitimacy": -5, "rights": -3 } }
             }
           },
           {
             "id": "reg_mandate",
             "results": {
-              "synthetic": { "role": { "standing": 4, "footing": -3 }, "public": { "integrity": 2, "trust": -2, "legitimacy": -1, "rights": -2 } },
-              "authentic": { "role": { "standing": -4, "footing": -6 }, "public": { "integrity": -2, "trust": -4, "legitimacy": -4, "rights": -5 } }
+              "synthetic": { "role": { "standing": 7, "footing": -2 }, "public": { "integrity": 2, "trust": -2, "legitimacy": -1, "rights": -3 } },
+              "authentic": { "role": { "standing": -3, "footing": -5 }, "public": { "integrity": -2, "trust": -4, "legitimacy": -2, "rights": -4 } }
             }
           },
           {
             "id": "reg_wait",
             "results": {
-              "synthetic": { "role": { "standing": -1, "footing": 4 }, "public": { "integrity": -3, "trust": -1, "legitimacy": 1, "rights": 1 } },
-              "authentic": { "role": { "standing": 2, "footing": 3 }, "public": { "integrity": 2, "trust": 1, "legitimacy": 3, "rights": 2 } }
+              "synthetic": { "role": { "standing": -4, "footing": 3 }, "public": { "integrity": -2, "trust": -1, "legitimacy": 2, "rights": 1 } },
+              "authentic": { "role": { "standing": 0, "footing": 2 }, "public": { "integrity": 3, "trust": 1, "legitimacy": 4, "rights": 2 } }
             }
           }
         ]
@@ -83,26 +83,26 @@
       {
         "id": "platform",
         "measures": ["users", "cover"],
-        "w": 0.2,
+        "w": 0.15,
         "leverage": 5,
-        "belief": { "synthetic": 0.906, "authentic": 0.49 },
+        "belief": { "synthetic": 0.877, "authentic": 0.462 },
         "tendencies": {
-          "synthetic": { "plat_remove": 0.16, "plat_label": 0.8, "plat_none": 0.04 },
-          "authentic": { "plat_remove": 0.01, "plat_label": 0.02, "plat_none": 0.97 }
+          "synthetic": { "plat_remove": 0.38, "plat_label": 0.59, "plat_none": 0.03 },
+          "authentic": { "plat_remove": 0.04, "plat_label": 0.34, "plat_none": 0.62 }
         },
         "items": [
           {
             "id": "plat_detector",
             "versions": {
-              "synthetic": { "says": 0.88, "strength": 0.7, "cost": { "cover": -1 } },
-              "authentic": { "says": 0.62, "strength": 0.5, "cost": { "cover": -1 } }
+              "synthetic": { "says": 0.84, "strength": 0.7, "cost": { "cover": -1 } },
+              "authentic": { "says": 0.53, "strength": 0.5, "cost": { "cover": -1 } }
             }
           },
           {
             "id": "plat_accounts",
             "versions": {
-              "synthetic": { "says": 0.84, "strength": 0.4, "cost": { "cover": -3 } },
-              "authentic": { "says": 0.7, "strength": 0.4, "cost": { "cover": -3 } }
+              "synthetic": { "says": 0.76, "strength": 0.4, "cost": { "cover": -3 } },
+              "authentic": { "says": 0.64, "strength": 0.4, "cost": { "cover": -3 } }
             }
           },
           {
@@ -118,23 +118,23 @@
           {
             "id": "plat_remove",
             "results": {
-              "synthetic": { "role": { "users": -3, "cover": 6 }, "public": { "integrity": 5, "trust": -2, "legitimacy": -1, "rights": -4 } },
-              "authentic": { "role": { "users": -6, "cover": -6 }, "public": { "integrity": -6, "trust": -7, "legitimacy": -4, "rights": -8 } }
+              "synthetic": { "role": { "users": -3, "cover": 8 }, "public": { "integrity": 5, "trust": -2, "legitimacy": -1, "rights": -4 } },
+              "authentic": { "role": { "users": -4, "cover": -4 }, "public": { "integrity": -5, "trust": -5, "legitimacy": -4, "rights": -7 } }
             }
           },
           {
             "id": "plat_label",
             "transparent": true,
             "results": {
-              "synthetic": { "role": { "users": -2, "cover": 0 }, "public": { "integrity": 2, "trust": 1, "legitimacy": 1, "rights": 1 } },
-              "authentic": { "role": { "users": -4, "cover": -3 }, "public": { "integrity": -2, "trust": -1, "legitimacy": 0, "rights": -1 } }
+              "synthetic": { "role": { "users": -2, "cover": -1 }, "public": { "integrity": 2, "trust": 1, "legitimacy": 1, "rights": 1 } },
+              "authentic": { "role": { "users": -3, "cover": -2 }, "public": { "integrity": -2, "trust": -1, "legitimacy": 0, "rights": -1 } }
             }
           },
           {
             "id": "plat_none",
             "results": {
-              "synthetic": { "role": { "users": 4, "cover": -2 }, "public": { "integrity": -4, "trust": -2, "legitimacy": 0, "rights": 2 } },
-              "authentic": { "role": { "users": 3, "cover": 1 }, "public": { "integrity": 1, "trust": 0, "legitimacy": 1, "rights": 2 } }
+              "synthetic": { "role": { "users": 3, "cover": -4 }, "public": { "integrity": -4, "trust": -2, "legitimacy": 0, "rights": 2 } },
+              "authentic": { "role": { "users": 1, "cover": -1 }, "public": { "integrity": 0, "trust": -1, "legitimacy": 1, "rights": 1 } }
             }
           }
         ]
@@ -142,19 +142,19 @@
       {
         "id": "journalist",
         "measures": ["credibility", "audience"],
-        "w": 0.5,
+        "w": 0.55,
         "leverage": 5,
-        "belief": { "synthetic": 0.9, "authentic": 0.87 },
+        "belief": { "synthetic": 0.85, "authentic": 0.81 },
         "tendencies": {
-          "synthetic": { "jour_break": 0.06, "jour_wait": 0.14, "jour_source": 0.8 },
-          "authentic": { "jour_break": 0.1, "jour_wait": 0.5, "jour_source": 0.4 }
+          "synthetic": { "jour_break": 0.18, "jour_wait": 0.2, "jour_source": 0.62 },
+          "authentic": { "jour_break": 0.21, "jour_wait": 0.47, "jour_source": 0.32 }
         },
         "items": [
           {
             "id": "jour_source",
             "versions": {
-              "synthetic": { "says": 0.9, "strength": 0.5, "cost": { "credibility": -2 } },
-              "authentic": { "says": 0.87, "strength": 0.5, "cost": { "credibility": -2 } }
+              "synthetic": { "says": 0.85, "strength": 0.5, "cost": { "credibility": -2 } },
+              "authentic": { "says": 0.81, "strength": 0.5, "cost": { "credibility": -2 } }
             }
           },
           {
@@ -179,22 +179,22 @@
             "id": "jour_break",
             "transparent": true,
             "results": {
-              "synthetic": { "role": { "credibility": -1, "audience": 5 }, "public": { "integrity": -1, "trust": -1, "legitimacy": 0, "rights": 1 } },
+              "synthetic": { "role": { "credibility": -1, "audience": 6 }, "public": { "integrity": -1, "trust": -1, "legitimacy": 0, "rights": 1 } },
               "authentic": { "role": { "credibility": -1, "audience": 5 }, "public": { "integrity": -2, "trust": -2, "legitimacy": -1, "rights": 1 } }
             }
           },
           {
             "id": "jour_wait",
             "results": {
-              "synthetic": { "role": { "credibility": 3, "audience": -2 }, "public": { "integrity": 1, "trust": 1, "legitimacy": 2, "rights": 0 } },
-              "authentic": { "role": { "credibility": 4, "audience": -3 }, "public": { "integrity": 3, "trust": 2, "legitimacy": 2, "rights": 1 } }
+              "synthetic": { "role": { "credibility": 3, "audience": -3 }, "public": { "integrity": 1, "trust": 1, "legitimacy": 1, "rights": 0 } },
+              "authentic": { "role": { "credibility": 4, "audience": -3 }, "public": { "integrity": 4, "trust": 3, "legitimacy": 2, "rights": 1 } }
             }
           },
           {
             "id": "jour_source",
             "results": {
-              "synthetic": { "role": { "credibility": 1, "audience": 3 }, "public": { "integrity": 3, "trust": 1, "legitimacy": -1, "rights": 0 } },
-              "authentic": { "role": { "credibility": -10, "audience": 1 }, "public": { "integrity": -7, "trust": -5, "legitimacy": -3, "rights": -1 } }
+              "synthetic": { "role": { "credibility": 1, "audience": 3 }, "public": { "integrity": 3, "trust": 2, "legitimacy": -1, "rights": 0 } },
+              "authentic": { "role": { "credibility": -9, "audience": 1 }, "public": { "integrity": -7, "trust": -5, "legitimacy": -3, "rights": -1 } }
             }
           }
         ]
@@ -202,26 +202,26 @@
       {
         "id": "ailab",
         "measures": ["edge", "liability"],
-        "w": 0.15,
+        "w": 0.1,
         "leverage": 2,
-        "belief": { "synthetic": 0.996, "authentic": 0.169 },
+        "belief": { "synthetic": 0.994, "authentic": 0.098 },
         "tendencies": {
-          "synthetic": { "lab_public": 0.14, "lab_private": 0.76, "lab_silent": 0.1 },
-          "authentic": { "lab_public": 0.2, "lab_private": 0.32, "lab_silent": 0.48 }
+          "synthetic": { "lab_public": 0.18, "lab_private": 0.59, "lab_silent": 0.23 },
+          "authentic": { "lab_public": 0.09, "lab_private": 0.31, "lab_silent": 0.6 }
         },
         "items": [
           {
             "id": "lab_signature",
             "versions": {
-              "synthetic": { "says": 0.98, "strength": 0.9, "cost": { "liability": -4 } },
-              "authentic": { "says": 0.4, "strength": 0.7, "cost": { "liability": -1 } }
+              "synthetic": { "says": 0.97, "strength": 0.9, "cost": { "liability": -4 } },
+              "authentic": { "says": 0.26, "strength": 0.7, "cost": { "liability": -1 } }
             }
           },
           {
             "id": "lab_logs",
             "versions": {
-              "synthetic": { "says": 0.95, "strength": 0.7, "cost": { "edge": -1, "liability": -3 } },
-              "authentic": { "says": 0.55, "strength": 0.5, "cost": { "liability": -2 } }
+              "synthetic": { "says": 0.92, "strength": 0.7, "cost": { "edge": -1, "liability": -3 } },
+              "authentic": { "says": 0.42, "strength": 0.5, "cost": { "liability": -2 } }
             }
           },
           {
@@ -238,22 +238,22 @@
             "id": "lab_public",
             "transparent": true,
             "results": {
-              "synthetic": { "role": { "edge": -6, "liability": -2 }, "public": { "integrity": 3, "trust": 2, "legitimacy": 1, "rights": 1 } },
+              "synthetic": { "role": { "edge": -6, "liability": -2 }, "public": { "integrity": 2, "trust": 0, "legitimacy": 0, "rights": 0 } },
               "authentic": { "role": { "edge": -5, "liability": 1 }, "public": { "integrity": 3, "trust": 2, "legitimacy": 1, "rights": 1 } }
             }
           },
           {
             "id": "lab_private",
             "results": {
-              "synthetic": { "role": { "edge": -1, "liability": -3 }, "public": { "integrity": 1, "trust": 0, "legitimacy": 1, "rights": 0 } },
-              "authentic": { "role": { "edge": -1, "liability": 0 }, "public": { "integrity": 1, "trust": 0, "legitimacy": 1, "rights": 1 } }
+              "synthetic": { "role": { "edge": 0, "liability": -2 }, "public": { "integrity": 2, "trust": 0, "legitimacy": 1, "rights": 0 } },
+              "authentic": { "role": { "edge": 0, "liability": 0 }, "public": { "integrity": 2, "trust": 0, "legitimacy": 1, "rights": 1 } }
             }
           },
           {
             "id": "lab_silent",
             "results": {
-              "synthetic": { "role": { "edge": 2, "liability": 1 }, "public": { "integrity": -3, "trust": -3, "legitimacy": -1, "rights": 0 } },
-              "authentic": { "role": { "edge": 2, "liability": 1 }, "public": { "integrity": 0, "trust": -1, "legitimacy": 0, "rights": 0 } }
+              "synthetic": { "role": { "edge": 3, "liability": 4 }, "public": { "integrity": -3, "trust": -3, "legitimacy": -1, "rights": 0 } },
+              "authentic": { "role": { "edge": 4, "liability": 3 }, "public": { "integrity": 0, "trust": -1, "legitimacy": 0, "rights": 0 } }
             }
           }
         ]
@@ -265,8 +265,8 @@
         "pair": ["reg_advisory", "plat_label"],
         "kind": "needs-both",
         "effects": {
-          "synthetic": { "public": { "integrity": 5, "trust": 4 }, "role": { "regulator": { "standing": 2 }, "platform": { "cover": 2 } } },
-          "authentic": { "public": { "trust": -5, "legitimacy": -4 }, "role": { "regulator": { "standing": -2 }, "platform": { "users": -2 } } }
+          "synthetic": { "public": { "integrity": 6, "trust": 5 }, "role": { "regulator": { "standing": 2 }, "platform": { "users": 2, "cover": 3 } } },
+          "authentic": { "public": { "trust": -3, "legitimacy": -3 }, "role": { "regulator": { "standing": -1 }, "platform": { "users": -3, "cover": -2 } } }
         }
       },
       {
@@ -274,8 +274,8 @@
         "pair": ["reg_mandate", "plat_label"],
         "kind": "needs-both",
         "effects": {
-          "synthetic": { "public": { "integrity": 4, "legitimacy": 3, "rights": 1 }, "role": { "regulator": { "standing": 3, "footing": 2 }, "platform": { "cover": 4 } } },
-          "authentic": { "public": { "trust": -3, "rights": -3 }, "role": { "regulator": { "standing": -2 }, "platform": { "cover": 2 } } }
+          "synthetic": { "public": { "integrity": 5, "trust": 1, "legitimacy": 5, "rights": 1 }, "role": { "regulator": { "standing": 4, "footing": 3 }, "platform": { "cover": 4 } } },
+          "authentic": { "public": { "trust": -2, "rights": -2 }, "role": { "regulator": { "standing": -2 }, "platform": { "cover": 2 } } }
         }
       },
       {
@@ -292,8 +292,8 @@
         "pair": ["reg_mandate", "plat_none"],
         "kind": "clash",
         "effects": {
-          "synthetic": { "public": { "trust": -2, "legitimacy": -5 }, "role": { "regulator": { "standing": -5 }, "platform": { "cover": -6 } } },
-          "authentic": { "public": { "legitimacy": -3 }, "role": { "regulator": { "standing": -5 }, "platform": { "users": 2, "cover": -1 } } }
+          "synthetic": { "public": { "trust": -2, "legitimacy": -5 }, "role": { "regulator": { "standing": -5 }, "platform": { "cover": -5 } } },
+          "authentic": { "public": { "legitimacy": -3 }, "role": { "regulator": { "standing": -3 }, "platform": { "users": 2, "cover": -1 } } }
         }
       },
       {
@@ -303,7 +303,7 @@
         "covers": ["regulator", "platform"],
         "effects": {
           "synthetic": { "public": { "integrity": -6, "trust": -4 }, "role": { "regulator": { "standing": -3 }, "platform": { "cover": -3 } } },
-          "authentic": { "public": { "trust": 1, "legitimacy": 2, "rights": 1 }, "role": { "regulator": { "standing": 2 }, "platform": { "users": 1 } } }
+          "authentic": { "public": { "legitimacy": 1 }, "role": { "regulator": { "standing": 2 }, "platform": { "users": 2, "cover": 1 } } }
         }
       },
       {
@@ -311,8 +311,8 @@
         "pair": ["reg_advisory", "lab_public"],
         "kind": "needs-both",
         "effects": {
-          "synthetic": { "public": { "integrity": 6, "trust": 5, "legitimacy": 3 }, "role": { "regulator": { "standing": 4 }, "ailab": { "edge": 1 } } },
-          "authentic": { "public": { "integrity": 4, "trust": -4, "legitimacy": -3 }, "role": { "regulator": { "standing": -5 } } }
+          "synthetic": { "public": { "integrity": 6, "trust": 5, "legitimacy": 3 }, "role": { "regulator": { "standing": 4 }, "ailab": { "edge": 3 } } },
+          "authentic": { "public": { "integrity": 4, "trust": -4, "legitimacy": -3 }, "role": { "regulator": { "standing": -5 }, "ailab": { "edge": 3 } } }
         }
       },
       {
@@ -320,8 +320,8 @@
         "pair": ["lab_private", "plat_label"],
         "kind": "needs-both",
         "effects": {
-          "synthetic": { "public": { "integrity": 5, "trust": 3 }, "role": { "platform": { "cover": 2 }, "ailab": { "liability": -1 } } },
-          "authentic": { "public": { "integrity": 3, "trust": 1, "rights": 2 }, "role": { "platform": { "users": 1, "cover": 2 } } }
+          "synthetic": { "public": { "integrity": 5, "trust": 4 }, "role": { "platform": { "cover": 2 }, "ailab": { "edge": 4, "liability": -1 } } },
+          "authentic": { "public": { "integrity": 3, "trust": 1, "rights": 1 }, "role": { "platform": { "users": 1, "cover": 2 }, "ailab": { "edge": 2, "liability": 1 } } }
         }
       },
       {
@@ -329,8 +329,8 @@
         "pair": ["lab_private", "reg_advisory"],
         "kind": "needs-both",
         "effects": {
-          "synthetic": { "public": { "integrity": 4, "trust": 2, "legitimacy": 4 }, "role": { "regulator": { "standing": 1, "footing": 4 }, "ailab": { "liability": 2 } } },
-          "authentic": { "public": { "integrity": 3, "trust": 3, "legitimacy": 3 }, "role": { "regulator": { "standing": 4, "footing": 2 } } }
+          "synthetic": { "public": { "integrity": 3, "trust": 1, "legitimacy": 3 }, "role": { "regulator": { "standing": 3, "footing": 5 }, "ailab": { "edge": 2, "liability": 2 } } },
+          "authentic": { "public": { "integrity": 2, "trust": 2, "legitimacy": 1 }, "role": { "regulator": { "standing": 5, "footing": 3 }, "ailab": { "edge": 3, "liability": 3 } } }
         }
       },
       {
@@ -338,8 +338,8 @@
         "pair": ["jour_wait", "lab_public"],
         "kind": "needs-both",
         "effects": {
-          "synthetic": { "public": { "integrity": 7, "trust": 4, "legitimacy": 2 }, "role": { "journalist": { "credibility": 5, "audience": 5 }, "ailab": { "edge": 2 } } },
-          "authentic": { "public": { "integrity": 6, "trust": 3 }, "role": { "journalist": { "credibility": 5, "audience": 4 }, "ailab": { "liability": 2 } } }
+          "synthetic": { "public": { "integrity": 7, "trust": 4, "legitimacy": 2 }, "role": { "journalist": { "credibility": 6, "audience": 6 }, "ailab": { "edge": 3 } } },
+          "authentic": { "public": { "integrity": 6, "trust": 3 }, "role": { "journalist": { "credibility": 5, "audience": 4 }, "ailab": { "edge": 2, "liability": 2 } } }
         }
       },
       {
@@ -347,8 +347,8 @@
         "pair": ["jour_break", "lab_silent"],
         "kind": "clash",
         "effects": {
-          "synthetic": { "public": { "integrity": -5, "trust": -4 }, "role": { "journalist": { "credibility": -2 }, "ailab": { "liability": -2 } } },
-          "authentic": { "public": { "integrity": -3, "trust": -3 }, "role": { "journalist": { "credibility": -2 } } }
+          "synthetic": { "public": { "integrity": -5, "trust": -4 }, "role": { "journalist": { "credibility": -2 }, "ailab": { "liability": -3 } } },
+          "authentic": { "public": { "integrity": -4, "trust": -3 }, "role": { "journalist": { "credibility": -2 } } }
         }
       },
       {
@@ -356,8 +356,8 @@
         "pair": ["jour_source", "plat_label"],
         "kind": "needs-both",
         "effects": {
-          "synthetic": { "public": { "integrity": 4, "trust": 2 }, "role": { "journalist": { "credibility": 2 } } },
-          "authentic": { "public": { "integrity": -5, "trust": -3 }, "role": { "journalist": { "credibility": -2 }, "platform": { "users": -2 } } }
+          "synthetic": { "public": { "integrity": 6, "trust": 3 }, "role": { "journalist": { "credibility": 2 } } },
+          "authentic": { "public": { "integrity": -5, "trust": -3 }, "role": { "journalist": { "credibility": -2 }, "platform": { "users": -3 } } }
         }
       },
       {
@@ -365,8 +365,8 @@
         "pair": ["jour_source", "lab_public"],
         "kind": "needs-both",
         "effects": {
-          "synthetic": { "public": { "integrity": 4, "trust": 2 }, "role": { "journalist": { "credibility": 5 } } },
-          "authentic": { "public": { "integrity": 3, "trust": -1 }, "role": { "journalist": { "credibility": -5 } } }
+          "synthetic": { "public": { "integrity": 4, "trust": 2 }, "role": { "journalist": { "credibility": 5 }, "ailab": { "edge": 5 } } },
+          "authentic": { "public": { "integrity": 3, "trust": -1 }, "role": { "journalist": { "credibility": -5 }, "ailab": { "edge": 3 } } }
         }
       },
       {
@@ -383,8 +383,8 @@
         "pair": ["jour_wait", "reg_wait"],
         "kind": "clash",
         "effects": {
-          "synthetic": { "public": { "integrity": -5, "trust": -3 }, "role": { "journalist": { "audience": -3 }, "regulator": { "standing": -2 } } },
-          "authentic": { "public": { "integrity": 2, "trust": 2, "legitimacy": 3 }, "role": { "regulator": { "standing": 2 } } }
+          "synthetic": { "public": { "integrity": -5, "trust": -3 }, "role": { "journalist": { "audience": -4 }, "regulator": { "standing": -2 } } },
+          "authentic": { "public": { "integrity": 2, "trust": 2, "legitimacy": 3 }, "role": { "regulator": { "standing": 3, "footing": 2 } } }
         }
       },
       {
@@ -392,8 +392,8 @@
         "pair": ["lab_public", "plat_remove"],
         "kind": "needs-both",
         "effects": {
-          "synthetic": { "public": { "trust": 4, "rights": 2 }, "role": { "platform": { "users": 2, "cover": 4 } } },
-          "authentic": { "public": { "integrity": 3, "trust": -4 }, "role": { "platform": { "users": -2, "cover": -5 } } }
+          "synthetic": { "public": { "trust": 4, "rights": 2 }, "role": { "platform": { "users": 2, "cover": 4 }, "ailab": { "edge": 3 } } },
+          "authentic": { "public": { "integrity": 3, "trust": -4 }, "role": { "platform": { "users": -2, "cover": -5 }, "ailab": { "edge": 3 } } }
         }
       },
       {
@@ -401,8 +401,8 @@
         "pair": ["jour_source", "lab_silent"],
         "kind": "clash",
         "effects": {
-          "synthetic": { "public": { "integrity": -1, "trust": -3 }, "role": { "ailab": { "edge": -2, "liability": -5 }, "journalist": { "audience": 2 } } },
-          "authentic": { "public": { "integrity": -3, "trust": -2 }, "role": { "ailab": { "edge": -2, "liability": -3 } } }
+          "synthetic": { "public": { "trust": -3 }, "role": { "ailab": { "edge": -2, "liability": -4 }, "journalist": { "audience": 2 } } },
+          "authentic": { "public": { "integrity": -3, "trust": -3 }, "role": { "ailab": { "edge": -2, "liability": -2 } } }
         }
       },
       {
@@ -806,7 +806,7 @@
         }
       },
       "advisory_with_proof": {
-        "label": "Advisory with proof",
+        "label": "An advisory, and a tool to test it",
         "after": {
           "synthetic": "Anyone could run the lab's tool and check the regulator's advisory for themselves. Many did.",
           "authentic": "The lab's tool contradicted the regulator's advisory within hours. The truth came out fast, at the regulator's expense."
@@ -820,7 +820,7 @@
         }
       },
       "briefed_advisory": {
-        "label": "Briefed advisory",
+        "label": "The advisory and the lab's finding",
         "after": {
           "synthetic": "The regulator's advisory cited a confirmed technical finding without naming the lab. Nobody has challenged it in court.",
           "authentic": "The lab's finding reached the regulator hours after the advisory went out. The regulator amended it that evening to say the question was open."
@@ -862,14 +862,14 @@
         }
       },
       "referees_silent": {
-        "label": "Silence from the referees",
+        "label": "The referees hold back",
         "after": {
           "synthetic": "Neither the regulator nor the newsroom said anything of substance for three days. The rival outlet's version became the accepted one.",
           "authentic": "Neither the regulator nor the newsroom rushed. When they spoke, they said the same thing."
         }
       },
       "removal_with_proof": {
-        "label": "Removal with proof",
+        "label": "The removal put to the test",
         "after": {
           "synthetic": "The lab's tool gave the platform something to point to. Critics of the takedown could check the evidence themselves.",
           "authentic": "The lab's tool showed no sign of generation. The platform's takedown had no evidence behind it."
@@ -883,7 +883,7 @@
         }
       },
       "question_answered": {
-        "label": "A question with an answer",
+        "label": "A question and an official answer",
         "after": {
           "synthetic": "The newsroom's story quoted the regulator's advisory. Readers got the question and an official answer on the same page.",
           "authentic": "The newsroom's story quoted the regulator's advisory. Readers got the question and the wrong answer on the same page."

@@ -6,9 +6,9 @@
 // 200 seeds of computer play, all through the engine in src/engine/v2/. It
 // re-implements no rule. It only reports and exits 0 unless the script crashes.
 //
-// Each target is reported three ways: "enumerated" (both states counted equally,
-// which is what the brief asks for), then each state alone, then "as played"
-// (states weighted by their chance of being drawn).
+// Each target is reported "as played" (states weighted by their chance of being
+// drawn), then with both states counted equally, then each state alone. Only
+// "as played" decides met or not met (APPROVAL-govsim-v2-step1.md).
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { play, optionUtilities, beliefAfter, shareUtilities } from "../src/engine/v2/engine.ts";
@@ -16,6 +16,8 @@ import { softmax } from "../src/engine/v2/rng.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 let SEEDS = 200;
+/** Target 2 per role, as approved: 30%, and 25% is acceptable for the journalist. */
+const GAP_TARGET = { default: 0.3, journalist: 0.25 };
 const pct = (n, d) => (d ? `${(100 * n / d).toFixed(1)}%` : "n/a");
 const pad = (s, n) => String(s).padEnd(n);
 
@@ -114,9 +116,9 @@ export function reportScenario(file, seeds = 200) {
   const even = states.map(() => 1);
   const prior = model.states.map(s => s.probability);
   const row = (label, num, den, fmt = v => `${(100 * v).toFixed(1)}%`) =>
-    `${pad(label, 44)} enumerated ${pad(fmt(mix(counters, even, num, den)), 7)} ${states.map((s, i) => `${s} ${pad(fmt(num(counters[i]) / den(counters[i])), 7)}`).join(" ")} as played ${fmt(mix(counters, prior, num, den))}`;
+    `${pad(label, 44)} as played ${pad(fmt(mix(counters, prior, num, den)), 7)} (equal states ${pad(fmt(mix(counters, even, num, den)), 7)} ${states.map((s, i) => `${s} ${fmt(num(counters[i]) / den(counters[i]))}`).join("  ")})`;
   const verdict = ok => (ok ? "MET    " : "NOT MET");
-  const enumerated = (num, den) => mix(counters, even, num, den);
+  const played = (num, den) => mix(counters, prior, num, den);
 
   console.log(`\n== ${file.id}  (version 2: ${model.roles.length} roles, ${model.interactions.length} interactions, ${counters.reduce((a, c) => a + c.games, 0)} games, ${SEEDS} seeds)`);
 
@@ -125,7 +127,7 @@ export function reportScenario(file, seeds = 200) {
   let t1 = true;
   for (const role of model.roles) {
     const parts = role.options.map(o => {
-      const v = enumerated(c => c.bestOwn[o.id], c => c.sitByRole[role.id]);
+      const v = played(c => c.bestOwn[o.id], c => c.sitByRole[role.id]);
       if (v > 0.7) t1 = false;
       return `${o.id} ${(100 * v).toFixed(1)}% (${states.map((s, i) => `${s.slice(0, 3)} ${pct(counters[i].bestOwn[o.id], counters[i].sitByRole[role.id])}`).join(", ")})`;
     });
@@ -134,40 +136,41 @@ export function reportScenario(file, seeds = 200) {
   console.log(`    ${verdict(t1)}`);
 
   // Target 2
-  console.log(`\n  Target 2: best for the public differs from best for the institution in at least 30% of situations`);
+  console.log(`\n  Target 2: best for the public differs from best for the institution in at least 30% of situations (journalist: 25%)`);
   let t2 = true;
   for (const role of model.roles) {
-    if (enumerated(c => c.gap[role.id], c => c.sitByRole[role.id]) < 0.3) t2 = false;
+    if (played(c => c.gap[role.id], c => c.sitByRole[role.id]) < (GAP_TARGET[role.id] ?? GAP_TARGET.default)) t2 = false;
     console.log(`    ${row(role.id, c => c.gap[role.id], c => c.sitByRole[role.id])}`);
   }
   console.log(`    ${verdict(t2)}`);
 
   // Target 3
-  const t3 = enumerated(c => c.sharedChanged, c => c.shared);
+  const t3 = played(c => c.sharedChanged, c => c.shared);
   console.log(`\n  Target 3: sharing changes another role's choice in at least 25% of games where something is shared`);
   console.log(`    ${row("choice changed, of games with a share", c => c.sharedChanged, c => c.shared)}`);
   console.log(`    ${row("games with at least one share", c => c.shared, c => c.games)}`);
   console.log(`    ${verdict(t3 >= 0.25)}`);
 
   // Target 4
-  const t4a = enumerated(c => c.better, c => c.games), t4b = enumerated(c => c.worse, c => c.games);
-  console.log(`\n  Target 4: public outcome clearly better with sharing in at least 25% of games, clearly worse in at least 5%  (clearly = ${model.clearMargin} points or more)`);
+  const t4a = played(c => c.better, c => c.games), t4b = played(c => c.worse, c => c.games);
+  const t4 = t4a >= 0.15 && t4b >= 0.05 && t4a >= 2 * t4b;
+  console.log(`\n  Target 4: public outcome clearly better with sharing in at least 15% of games, clearly worse in at least 5%, better at least twice as common  (clearly = ${model.clearMargin} points or more)`);
   console.log(`    ${row("clearly better with sharing", c => c.better, c => c.games)}`);
   console.log(`    ${row("clearly worse with sharing", c => c.worse, c => c.games)}`);
   console.log(`    ${row("better, when the player shares evidence", c => c.truthBetter, c => c.truthGames)}`);
   console.log(`    ${row("worse, when the player shares evidence", c => c.truthWorse, c => c.truthGames)}`);
-  console.log(`    ${verdict(t4a >= 0.25 && t4b >= 0.05)}`);
+  console.log(`    ${verdict(t4)}  (better is ${(t4a / t4b).toFixed(1)} times as common as worse)`);
 
   // Target 5
-  const t5 = enumerated(c => c.noInteraction, c => c.games);
+  const t5 = played(c => c.noInteraction, c => c.games);
   console.log(`\n  Target 5: no interaction fires in at most 20% of games`);
   console.log(`    ${row("games with no interaction", c => c.noInteraction, c => c.games)}`);
-  console.log(`    fired, enumerated: ${model.interactions.map(ix => `${ix.id} ${(100 * enumerated(c => c.fired[ix.id] || 0, c => c.games)).toFixed(0)}%`).join(", ")}`);
+  console.log(`    fired, as played: ${model.interactions.map(ix => `${ix.id} ${(100 * played(c => c.fired[ix.id] || 0, c => c.games)).toFixed(0)}%`).join(", ")}`);
   console.log(`    ${verdict(t5 <= 0.2)}`);
 
   // Target 6
-  const t6 = enumerated(c => c.transBest, c => c.transGames);
-  const cost = enumerated(c => c.transCost, c => Math.max(1, c.transBest));
+  const t6 = played(c => c.transBest, c => c.transGames);
+  const cost = played(c => c.transCost, c => Math.max(1, c.transBest));
   console.log(`\n  Target 6: always picking the most transparent option is best for the public in at most 60% of games, at a visible role cost`);
   console.log(`    ${row("transparent option is the public's best", c => c.transBest, c => c.transGames)}`);
   console.log(`    ${row("role result given up when it is", c => c.transCost, c => Math.max(1, c.transBest), v => v.toFixed(1))}`);
@@ -186,21 +189,38 @@ export function reportScenario(file, seeds = 200) {
   }
   console.log(`    ${verdict(t7)}  (bad = public total below ${model.levels.public[1]}; common = 3% of ${states[last]} games or more)`);
 
-  // Context
-  const quantiles = list => { const t = [...list].sort((a, b) => a - b); return [0.1, 0.25, 0.5, 0.75, 0.9].map(q => t[Math.floor(q * (t.length - 1))]).join(" / "); };
-  console.log(`\n  Public total at the 10th / 25th / 50th / 75th / 90th percentile: ${states.map((s, i) => `${s} ${quantiles(counters[i].totals)}`).join("   ")}`);
-  console.log(`  Own total at the same percentiles, human seat: ${model.roles.map(r => `${r.id} ${quantiles(counters.flatMap(c => c.roleTotals[r.id]))}`).join("   ")}`);
-  console.log(`  Level bounds: public ${model.levels.public.join(", ")}; ${model.roles.map(r => `${r.id} ${model.levels.role[r.id].join(", ")}`).join("; ")}`);
-  console.log(`  Own result levels (worst to best), human seat: ${model.roles.map(r => `${r.id} ${[0, 1, 2, 3, 4].map(l => pct(counters.reduce((a, c) => a + c.roleLevels[r.id][l], 0), counters.reduce((a, c) => a + c.roleLevels[r.id].reduce((x, y) => x + y, 0), 0))).join(" / ")}`).join("   ")}`);
-  console.log(`  Public result levels (worst to best):${states.map((s, i) => `${s} ${counters[i].publicLevels.map(n => pct(n, counters[i].games)).join(" / ")}`).join("   ")}`);
-  console.log(`  How the computer roles play (share of computer seats), against the written tendencies:`);
+  // Target 8
+  console.log(`\n  Target 8: in the human seat, every role reaches its top two result levels in at least 30% of games and its bottom two in at least 20%`);
+  console.log(`    as played, worst to best              level 1  level 2  level 3  level 4  level 5   bottom two  top two`);
+  let t8 = true;
+  const roleGames = role => c => c.roleLevels[role].reduce((a, b) => a + b, 0);
+  for (const role of model.roles) {
+    const lv = [0, 1, 2, 3, 4].map(l => played(c => c.roleLevels[role.id][l], roleGames(role.id)));
+    const low = lv[0] + lv[1], high = lv[3] + lv[4];
+    if (high < 0.3 || low < 0.2) t8 = false;
+    console.log(`    ${pad(role.id, 37)} ${lv.map(v => pad(pct(v, 1), 8)).join(" ")}  ${pad(pct(low, 1), 11)} ${pct(high, 1)}`);
+  }
+  console.log(`    ${verdict(t8)}`);
+
+  // Target 9
+  console.log(`\n  Target 9: no computer role picks one option more than 70% of the time, in either state`);
+  let t9 = true;
   for (const role of model.roles) {
     for (let i = 0; i < states.length; i++) {
       const total = role.options.reduce((a, o) => a + counters[i].choiceFreq[o.id], 0);
-      console.log(`    ${pad(role.id, 11)} ${pad(states[i], 10)} ${role.options.map(o => `${o.id} ${pct(counters[i].choiceFreq[o.id], total)} (written ${Math.round(100 * role.tendencies[states[i]][o.id])}%)`).join("  ")}   shares in ${pct(counters[i].shareFreq[role.id], total)}`);
+      const top = Math.max(...role.options.map(o => counters[i].choiceFreq[o.id] / total));
+      if (top > 0.7) t9 = false;
+      console.log(`    ${pad(role.id, 11)} ${pad(states[i], 10)} ${role.options.map(o => `${o.id} ${pct(counters[i].choiceFreq[o.id], total)} (written ${Math.round(100 * role.tendencies[states[i]][o.id])}%)`).join("  ")}   shares in ${pct(counters[i].shareFreq[role.id], total)}${top > 0.7 ? "   OVER" : ""}`);
     }
   }
-  return { t1, t2, t3: t3 >= 0.25, t4: t4a >= 0.25 && t4b >= 0.05, t5: t5 <= 0.2, t6: t6 <= 0.6 && cost <= -1, t7 };
+  console.log(`    ${verdict(t9)}`);
+
+  // Context
+  const quantiles = list => { const t = [...list].sort((a, b) => a - b); return [0.1, 0.25, 0.5, 0.75, 0.9].map(q => t[Math.floor(q * (t.length - 1))]).join(" / "); };
+  console.log(`\n  Public total at the 10th / 25th / 50th / 75th / 90th percentile: ${states.map((s, i) => `${s} ${quantiles(counters[i].totals)}`).join("   ")}`);
+  for (const role of model.roles) console.log(`  Own total at the same percentiles, ${pad(role.id, 11)} ${states.map((s, i) => `${s} ${quantiles(counters[i].roleTotals[role.id])}`).join("   ")}   level bounds ${model.levels.role[role.id].join(", ")}`);
+  console.log(`  Public result levels (worst to best), bounds ${model.levels.public.join(", ")}: ${states.map((s, i) => `${s} ${counters[i].publicLevels.map(n => pct(n, counters[i].games)).join(" / ")}`).join("   ")}`);
+  return { t1, t2, t3: t3 >= 0.25, t4, t5: t5 <= 0.2, t6: t6 <= 0.6 && cost <= -1, t7, t8, t9 };
 }
 
 /** With --detail: each computer role's option probabilities at its unshared belief, and its share odds. */
@@ -228,6 +248,6 @@ export function detail(file) {
 }
 
 export function summary(r) {
-  const met = Object.values(r).filter(Boolean).length;
-  return `${met} of 7 targets met${met < 7 ? `: not met ${Object.entries(r).filter(([, v]) => !v).map(([k]) => k.replace("t", "target ")).join(", ")}` : ""}`;
+  const all = Object.keys(r).length, met = Object.values(r).filter(Boolean).length;
+  return `${met} of ${all} targets met, as played${met < all ? `: not met ${Object.entries(r).filter(([, v]) => !v).map(([k]) => k.replace("t", "target ")).join(", ")}` : ""}`;
 }

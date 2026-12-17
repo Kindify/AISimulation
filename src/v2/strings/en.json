@@ -33,8 +33,8 @@
   "share": {
     "heading": "Share or stay quiet",
     "intro": "You may share one item with one other role, or share nothing. The other three are deciding the same thing right now.",
-    "cost": "What sharing it costs you",
-    "with": "Share with",
+    "cost": "What sharing it costs you:",
+    "with": "Share with:",
     "none": "Share nothing",
     "confirm": "Confirm",
     "youShared": "You shared this with {role}:",
@@ -77,6 +77,7 @@
     "ifNobodyPublic": "Then, for the public:",
     "next": "Open the next part",
     "numbers": "Show the numbers",
+    "numbersHide": "Hide the numbers",
     "talk": "Talk about it"
   },
   "numbers": {
@@ -86,6 +87,7 @@
     "public": "The public",
     "total": "Total",
     "combined": "Combinations that came into play",
+    "none": "None",
     "sharing": "Sharing",
     "shareCost": "{role}: cost of sharing, {n}",
     "belief": "Chance the video was synthetic, as each role saw it",
@@ -96,5 +98,18 @@
     "heading": "Talk about it",
     "again": "Play again as another role",
     "back": "Back to home"
+  },
+  "feedback": {
+    "title": "Help us improve this game",
+    "changed": "Did this change how you think about AI governance?",
+    "changedOptions": ["Yes, significantly", "Somewhat", "Not really"],
+    "group": "Would you use this in a group setting?",
+    "groupOptions": ["Yes, with my team", "Yes, in a class", "Yes, at a workshop", "Just exploring"],
+    "guide": "Want the facilitator's guide when it is ready?",
+    "email": "Your email (optional)",
+    "submit": "Send",
+    "sending": "Sending...",
+    "failed": "That did not send. Please try again.",
+    "thanks": "Thank you for your feedback!"
   }
 }

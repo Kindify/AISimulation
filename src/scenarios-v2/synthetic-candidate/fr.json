@@ -388,7 +388,7 @@
       }
     },
     "advisory_with_proof": {
-      "label": "Un avis avec preuve",
+      "label": "Un avis, et un outil pour le vérifier",
       "after": {
         "synthetic": "N'importe qui pouvait utiliser l'outil du laboratoire et vérifier l'avis du régulateur par lui-même. Beaucoup l'ont fait.",
         "authentic": "L'outil du laboratoire a contredit l'avis du régulateur en quelques heures. La vérité est sortie vite, aux dépens du régulateur."
@@ -402,7 +402,7 @@
       }
     },
     "briefed_advisory": {
-      "label": "Un avis bien informé",
+      "label": "L'avis et le constat du laboratoire",
       "after": {
         "synthetic": "L'avis du régulateur s'appuyait sur un constat technique confirmé, sans nommer le laboratoire. Personne ne l'a contesté devant les tribunaux.",
         "authentic": "Le constat du laboratoire est parvenu au régulateur quelques heures après la publication de l'avis. Le régulateur l'a modifié le soir même pour dire que la question restait ouverte."
@@ -444,14 +444,14 @@
       }
     },
     "referees_silent": {
-      "label": "Le silence des arbitres",
+      "label": "Les arbitres se font attendre",
       "after": {
         "synthetic": "Ni le régulateur ni la salle de rédaction n'ont rien dit de substantiel pendant trois jours. La version du média concurrent s'est imposée.",
         "authentic": "Ni le régulateur ni la salle de rédaction ne se sont précipités. Quand ils ont parlé, ils ont dit la même chose."
       }
     },
     "removal_with_proof": {
-      "label": "Un retrait avec preuve",
+      "label": "Le retrait mis à l'épreuve",
       "after": {
         "synthetic": "L'outil du laboratoire a donné à la plateforme de quoi se justifier. Ceux qui critiquaient le retrait pouvaient vérifier la preuve eux-mêmes.",
         "authentic": "L'outil du laboratoire n'a montré aucun signe de génération. Le retrait décidé par la plateforme ne reposait sur aucune preuve."
@@ -465,7 +465,7 @@
       }
     },
     "question_answered": {
-      "label": "Une question et sa réponse",
+      "label": "Une question et une réponse officielle",
       "after": {
         "synthetic": "L'article de la salle de rédaction citait l'avis du régulateur. Les lecteurs ont eu la question et une réponse officielle sur la même page.",
         "authentic": "L'article de la salle de rédaction citait l'avis du régulateur. Les lecteurs ont eu la question et la mauvaise réponse sur la même page."

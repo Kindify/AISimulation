@@ -301,3 +301,77 @@ is as intended and every later change used the edit tool.
   since any change to either would rewrite the snapshot.
 - The French has not been read by a French speaker.
 - Target 4 is not met (see above).
+
+### Step 2a: the approved number changes (no screens)
+
+Approval: `APPROVAL-govsim-v2-step1.md`, which wins over the brief and over step 1 above.
+
+**Result: all nine targets are met together, as played. No trade-off was needed.**
+(`npm run balance`, 48,000 games. "As played" weighs the states 70/30 and decides.)
+
+| # | Target | As played | Equal states |
+|---|--------|-----------|--------------|
+| 1 | No option best for its own role in more than 70% of situations | Highest per role: regulator "order a review" 50.3%, platform "remove" 60.9%, journalist "publish now" 53.1%, lab "general statement" 54.5% | not printed |
+| 2 | Public's best differs from institution's best, at least 30% (journalist 25%) | Regulator 48.1%, platform 59.7%, journalist 50.7%, lab 69.6% | 34.4 / 42.6 / 58.0 / 72.7% |
+| 3 | Sharing changes another role's choice, at least 25% | 34.5% | 36.9% |
+| 4 | Sharing clearly better in at least 15%, clearly worse in at least 5%, better at least twice as common | Better 21.0%, worse 9.7%, ratio 2.2 | 23.5%, 10.1% |
+| 5 | No interaction in at most 20% | 5.1% | 5.3% |
+| 6 | Always-transparent is the public's best in at most 60%, at a visible cost | 54.6%, role result given up 5.0 points | 44.4%, 5.3 points |
+| 7 | Authentic: a common combination ends clearly badly | Wait + current policy + unnamed source + general statement: 5.3% of authentic games, public -11.1 | same |
+| 8 | Each role in its top two levels at least 30%, bottom two at least 20% (human seat) | See below | not printed |
+| 9 | No computer role picks one option more than 70%, in either state | Highest: regulator advisory 67.6% (synthetic), regulator wait 64.7% (authentic) | same |
+
+Own result levels, human seat, as played, worst to best:
+
+| Role | 1 | 2 | 3 | 4 | 5 | Bottom two | Top two |
+|------|---|---|---|---|---|-----------|---------|
+| Regulator | 11.3% | 14.8% | 38.4% | 17.5% | 17.9% | 26.1% | 35.5% |
+| Platform | 11.1% | 16.7% | 34.3% | 27.0% | 10.9% | 27.8% | 37.9% |
+| Journalist | 10.0% | 19.5% | 17.1% | 33.3% | 20.1% | 29.5% | 53.4% |
+| AI Lab | 9.1% | 24.4% | 29.8% | 22.7% | 14.1% | 33.4% | 36.8% |
+
+How the computer roles play (synthetic, then authentic):
+
+| Role | Synthetic | Authentic |
+|------|-----------|-----------|
+| Regulator | advisory 67.6, order 11.8, wait 20.6 | advisory 28.9, order 6.4, wait 64.7 |
+| Platform | remove 39.5, notice 58.4, policy 2.1 | remove 4.7, notice 33.3, policy 62.0 |
+| Journalist | now 20.8, wait 18.6, source 60.6 | now 25.4, wait 44.0, source 30.6 |
+| AI Lab | tool 16.3, brief 60.1, statement 23.5 | tool 10.6, brief 26.4, statement 63.0 |
+
+**What changed**
+
+- Odds 70/30. Every item's `says` value and every belief was restated from the new prior.
+- Choice temperature 1.2 to 2. This does most of the work of target 9.
+- Public weight `w`, small moves in the approved order: platform 0.2 to 0.15, journalist 0.5 to
+  0.55, lab 0.15 to 0.1. Regulator unchanged at 0.45.
+- **The lab's upside.** In all six combinations where another role uses something the lab
+  disclosed, the lab now gains, in both states, mostly in "Competitive edge": +3 to +6 in total.
+  Its level bounds moved from -8, -5, -2, 1 to -5, -2, 1, 4, so "came out ahead" now means a
+  total above zero, which it did not before.
+- Other option results and combination effects moved by 1 to 4 points. The written tendencies
+  were set again to what the computer roles do; the largest gap is now 5 points.
+- Five combination labels were replaced by neutral ones that are true in both states (both
+  languages): "An advisory, and a tool to test it", "The advisory and the lab's finding", "The
+  removal put to the test", "A question and an official answer", "The referees hold back".
+- Text fixes: "Partager avec :" and "Ce qu'il vous en coûte de le partager :" (and the colon in
+  English). No scenario sentence became false, so none was rewritten.
+- The balance report judges "as played", prints equal states beside it, and reports the new
+  targets 8 and 9.
+
+**How the numbers were found.** A throwaway search script (not in the repo) tried small changes
+around the approved numbers, with a penalty for every point moved and with rules for what stays
+believable: the platform mostly keeps to policy and the regulator mostly waits when the video is
+real, the lab is still tempted to say nothing. Its result was then typed in by hand. A first
+result tuned on 60 seeds failed targets 4 and 9 on the full 200, so the final one was tuned on
+200 and 800 seeds. Targets 3, 4, 6 and 9 were also checked at 1,000 seeds and hold: 32.6%, 19.7%
+against 9.3%, 54.9%, and a highest single option of 68%.
+
+**Worth knowing**
+
+- The tightest margins are target 4's ratio (2.2 against 2) and target 9 for the regulator
+  (67.6% against 70%).
+- When the video is authentic the public does badly more often than before: the bottom two
+  levels in 56% of those games, against 39% in step 1. Synthetic games: 23%, against 8%.
+- When the video is authentic, the regulator's and the platform's own best choice is still the
+  public's best every time. The gap for those two roles comes from synthetic games only.

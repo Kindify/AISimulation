@@ -89,16 +89,18 @@ Assign each participant a role. Physically separate them. Give 3 minutes to read
 
 ## Tech Stack
 
-- React 18 + Vite
+- React 18, TypeScript and Vite
+- i18next and react-i18next for English and Canadian French
 - Inline styling (no CSS framework)
-- Deployed on Netlify
+- Game rules in `src/engine/` (plain TypeScript, no React), tested with Vitest
+- Static site deployed on Netlify; no backend
 
 ---
 
 ## Running Locally
 
 ```bash
-git clone https://github.com/[your-username]/AISimulation.git
+git clone https://github.com/Kindify/AISimulation.git
 cd AISimulation
 npm install
 npm run dev
@@ -139,7 +141,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Contact
 
-Built by [your name] · [your email or social link]
+Built by M. Janes. <!-- TODO(Matt): add the contact link you want public (email or social). -->
 
 ---
 
@@ -193,4 +195,5 @@ The EN/FR toggle appears on the home screen only. To see it on every screen whil
 - `npm run validate` checks every scenario (schema, interaction ids, stance coverage, French completeness, stale review dates).
 - `npm run typecheck` runs TypeScript.
 - `npm run build` runs both and then builds. This is what Netlify runs (see `netlify.toml`).
-- `scripts/migrate-scenarios.mjs` was the one-time conversion from the old flat layout; it is kept for reference and is safe to re-run (it skips folders that already exist).
+- `npm test` runs the Vitest suite once, including the outcome snapshot that pins every scenario's 81 grades and the Pacing Problem's 81 paths.
+- `npm run balance` prints the balance report: grade spread, interaction coverage, ties and best replies per scenario, and Pacing Problem archetype counts. It only reports.

@@ -92,3 +92,48 @@ Numbers (all match `balance-check.py`, per scenario and in total):
   (the other 3 are journalist "cautious" options).
   In `the_void` the best combination uses `reg_register` (cautious), not the regulator's most
   frequent best reply `reg_downstream`.
+
+### Step 4: remove what is not used
+
+Each item was checked before removal:
+- `tailwindcss`, `postcss`, `autoprefixer`, `tailwind.config.js`, `postcss.config.js`:
+  `src/index.css` has no `@tailwind` directives and no source file uses a Tailwind class or
+  imports these packages. With them gone, Vite no longer runs PostCSS. The built CSS file is
+  byte-identical to `main` (same file, same hash).
+- `lucide-react`: never imported. Its `optimizeDeps.exclude` entry in `vite.config.ts` went too.
+- `scripts/migrate-scenarios.mjs`: the one-time flat-to-folder migration. The validator's
+  legacy-layout error pointed to it; that message now says to move each file into
+  `src/scenarios/<slug>/scenario.json`. The README line about it is gone.
+- Locale key `govGame.aiGenerated` (EN "AI-GENERATED", FR "GÉNÉRÉ PAR IA"): no direct use and no
+  key built from a `govGame.` template string. Removed from both files. Other unused keys left
+  alone, as the brief says.
+
+README: clone address now `https://github.com/Kindify/AISimulation.git`; "Built by" names
+M. Janes (from the licence line) with a `TODO(Matt)` for the contact link; tech stack line
+updated (TypeScript, i18next, engine and Vitest, no backend); Scripts section lists `npm test`
+and `npm run balance`. The README had no "6 crisis scenarios" mention. The home page string
+"6 crisis scenarios" (EN and FR) is untouched, as the brief says.
+
+Not removed, for a later round: `jsdom` (a dev dependency since before this round, now unused:
+the snapshot test runs in Node).
+
+Checks before the final commit:
+- `npm run build`: passes with the same four validator warnings and Vite's chunk-size notice.
+  The Browserslist "caniuse-lite is outdated" notice is gone: it came from autoprefixer.
+- `npm test`: 2 files, 10 tests pass.
+- `npm run balance`: totals as expected (see Step 3).
+- `dist/`: same five files as `main` (`index.html`, one CSS, one JS, favicon, OG image).
+  `index.html` differs only in the JS file's hash. CSS byte-identical. JS bundle 570,770 bytes
+  on `main` (Vite reports 565.98 kB, 170.68 kB gzip) and 570,448 bytes on the branch
+  (565.67 kB, 170.53 kB gzip): 322 bytes smaller.
+- Play-through, driven in Chrome with identical clicks against `main`'s production build and
+  this branch's production build (both with `?review=1`) and the branch's dev server, comparing
+  the full page text at every screen: Pacing Problem to the debrief (rigour, speed, balanced,
+  rigour); Quick Play to the outcome (random choice pinned with a seeded `Math.random`); The
+  Invisible Epidemic in English through outcome, counterfactuals, revealed intel and debrief
+  (B, "The Imperfect Coalition"); The Synthetic Candidate in French (`?lang=fr`) through to the
+  debrief (A, « L'écosystème aligné »). Every screen's text was identical to `main`. No console
+  errors. Two differences seen that are not from this round: the dev server always shows the
+  EN/FR toggle (production shows it only with `?review=1`), and in dev, React StrictMode runs
+  Quick Play's random pick twice, so the same seed lands on a different crisis than in
+  production.

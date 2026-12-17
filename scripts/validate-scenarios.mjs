@@ -136,7 +136,7 @@ for (const folder of folders) {
 
 // Legacy layout guard
 const flat = fs.readdirSync(scenDir).filter(f => f.endsWith(".json"));
-if (flat.length) err("layout", `flat scenario files found (${flat.join(", ")}); run node scripts/migrate-scenarios.mjs`);
+if (flat.length) err("layout", `flat scenario files found (${flat.join(", ")}); move each into src/scenarios/<slug>/scenario.json`);
 
 console.log(`Validated ${folders.length} scenario(s).`);
 for (const w of warnings) console.log(`  warning  ${w}`);

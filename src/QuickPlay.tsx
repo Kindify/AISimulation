@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useT } from "./useT";
 import { useTranslatedCrisis } from "./useTranslatedCrisis";
-import { computeOutcome } from "./EpistemicCommons";
+import { computeOutcome } from "./engine/governance";
 import { ALL_SCENARIOS, TOPICAL_SCENARIOS, FEATURED_SCENARIOS, rolesFor } from "./scenarios";
 import type { Scenario, Role } from "./scenarios";
 import LanguageToggle from "./LanguageToggle";

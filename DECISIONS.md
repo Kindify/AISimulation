@@ -65,3 +65,30 @@ Numbers:
 - Pacing: adaptive 40, muddling 36, museum 5, captured 0, discredited 0. No path ends early:
   the four events cost 95 bandwidth in total, and no path pushes a risk to 90 or trust to 5.
 - `npm test`: 10 tests pass. `npm run build`: same four validator warnings.
+
+### Step 3: balance report
+
+Built:
+- `scripts/balance-report.mjs`, run by `npm run balance` through `vite-node`. It reads the
+  scenario JSON and `src/pacing/events.json` from disk and calls `computeOutcome`, `totalScore`
+  and `playPacingPath` from `src/engine/`. It re-implements no rule. It only reports and exits 0.
+- Per scenario: grade counts, combinations with no interaction, ties, each role's most frequent
+  best reply with its stance and count out of 27, and the best and worst combinations with
+  their total score. Then one totals line, then the Pacing Problem archetype counts.
+
+Decisions:
+- Tie-breaks copy `balance-check.py` so the numbers line up exactly: a best reply with equal
+  totals goes to the larger option id; the best combination is the first with the highest
+  total, the worst the last with the lowest. The reference script's extra lines
+  (never-triggerable and same-role interaction pairs) are left out because the brief does not
+  list them.
+
+Numbers (all match `balance-check.py`, per scenario and in total):
+- TOTAL: no interaction 257 of 648; grades A 155, A- 5, B 80, B- 86, C 81, C- 11, D 33,
+  D- 26, F 171; 38 ties.
+- Pacing: adaptive 40, muddling 36, museum 5, captured 0, discredited 0; ended early 0.
+- Reported, not acted on: in 22 of 32 role slots one option is the best reply against all 27
+  combinations of the others, and 29 of the 32 most frequent best replies are "transparent"
+  (the other 3 are journalist "cautious" options).
+  In `the_void` the best combination uses `reg_register` (cautious), not the regulator's most
+  frequent best reply `reg_downstream`.

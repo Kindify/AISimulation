@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
+    "balance": "vite-node scripts/balance-report.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "validate": "node scripts/validate-scenarios.mjs"
   },

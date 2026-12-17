@@ -17,3 +17,51 @@ outdated" notice. JS bundle 565.98 kB (170.68 kB gzip).
 - Committed `CLAUDE.md` (working rules) and `BRIEF-foundation.md` on `foundation`.
 - Created this file.
 - Deleted `.bolt/` (Bolt template config and its system prompt). Nothing in the build reads it.
+
+### Step 2: pin today's behaviour, then move the engine
+
+Built:
+- Vitest 3.2 (`npm test` runs `vitest run`). Version 3 because it supports the project's Vite 5;
+  Vitest 4 and later need Vite 6 or newer. Its config is in `vitest.config.ts`, separate from
+  `vite.config.ts`, so the production build config is untouched.
+- `tests/outcomes.snapshot.test.ts`, committed with its snapshots *before* any rule code moved
+  (commit "Foundation step 2a"):
+  - `tests/__snapshots__/governance-outcomes.jsonl`: 648 records (8 scenarios x 81
+    combinations), each with grade, the four clamped scores and the triggered interaction
+    indexes.
+  - `tests/__snapshots__/pacing-outcomes.jsonl`: 81 paths, each with the final five values,
+    the archetype key and whether the game ended early.
+- `src/engine/governance.ts`: `computeOutcome`, `computeCounterfactuals`, `GRADE_TABLE`,
+  `GRADE_VALUE`, `overallGrade`, `commonsArchetype` and the archetype names and descriptions.
+- `src/engine/pacing.ts`: `INITIAL_PACING_STATE`, `biasForSlider`, `stepPacing`,
+  `isPacingGameOver`, `pacingArchetype`, the archetype names and descriptions, and
+  `playPacingPath` for whole paths (used by tests and the balance report).
+- `EpistemicCommons.tsx`, `QuickPlay.tsx` and `PacingProblem.tsx` import from the engine. Their
+  own copies are gone. Grade and archetype colours stay in the screens: they are presentation.
+- `tests/engine.test.ts`: overall-grade rounding, archetype groupings, slider thresholds, the
+  game-over test, and a check that `src/engine/` imports no React, i18n or browser API.
+
+Decisions:
+- How the Pacing Problem was pinned: its rules were inline in React state updates, with nothing
+  to import, so the pre-move snapshot came from a line-for-line transcription in the test. After
+  the move the test calls `src/engine/pacing.ts` and matches the same snapshot. The Governance
+  Game snapshot called the real `computeOutcome` from `EpistemicCommons.tsx` before the move and
+  the engine's after it.
+- The snapshot test now runs in Node with no DOM. Before the move it needed jsdom, because
+  importing `EpistemicCommons.tsx` loads `i18n.ts`, which reads `window`.
+- **Known mismatch, now resolved, analytics only.** The `commons_debrief` analytics event used
+  its own archetype rule: A to Aligned, B to Imperfect, C to Fog, and everything else, including
+  A-, B- and C-, to "The Institutional Fragmentation". The debrief screen groups A- with A, B-
+  with B and C- with C. The event now uses the engine's rule, which is the screen's rule, so
+  nothing on screen changes. **Analytics values change:** from this release, `commons_debrief`
+  events with overall grade A-, B- or C- report "The Aligned Ecosystem", "The Imperfect
+  Coalition" or "The Fog of Governance" instead of "The Institutional Fragmentation". Any
+  analysis across the change must allow for it. The share text and the feedback form already
+  used the screen's rule and are unchanged.
+
+Numbers:
+- Snapshot totals, checked against `balance-check.py`: grades A 155, A- 5, B 80, B- 86, C 81,
+  C- 11, D 33, D- 26, F 171; 257 of 648 with no interaction.
+- Pacing: adaptive 40, muddling 36, museum 5, captured 0, discredited 0. No path ends early:
+  the four events cost 95 bandwidth in total, and no path pushes a risk to 90 or trust to 5.
+- `npm test`: 10 tests pass. `npm run build`: same four validator warnings.

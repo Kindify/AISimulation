@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { useT } from "./useT";
 import { useTranslatedCrisis } from "./useTranslatedCrisis";
 import { ALL_SCENARIOS, COLLECTIONS, WORKSHOP_SCENARIOS, DEFAULT_ROLES, rolesFor, isFeatured } from "./scenarios";
-import type { Scenario, Role, Option, Interaction } from "./scenarios";
+import type { Scenario, Role, Option } from "./scenarios";
+import { computeOutcome, computeCounterfactuals, overallGrade as computeOverallGrade, commonsArchetype, COMMONS_ARCHETYPES } from "./engine/governance";
 import { track } from "./analytics";
 import LanguageToggle from "./LanguageToggle";
 
@@ -13,109 +14,6 @@ const METRICS_INFO = [
   { key: "rights", label: "Individual Rights", icon: "🛡️", color: "#a855f7", desc: "Were civil liberties — speech, privacy, due process — protected? Measures whether the response respected fundamental rights even under crisis pressure." }
 ];
 
-
-// ─── GAME LOGIC ──────────────────────────────────────────
-export type Decisions = Record<string, string>;
-export type TriggeredInteraction = Interaction & { _idx: number };
-export interface Outcome {
-  scores: Record<string, number>;
-  triggeredInteractions: TriggeredInteraction[];
-  chosenOptions: Record<string, Option>;
-  coordinationGrade: string;
-  coordinationDesc: string;
-}
-
-function computeOutcome(crisis: Scenario, decisions: Decisions): Outcome {
-  const scores: Record<string, number> = { integrity: 0, trust: 0, legitimacy: 0, rights: 0 };
-  const chosenOptions: Record<string, Option> = {};
-  const triggeredInteractions: TriggeredInteraction[] = [];
-  for (const roleId of Object.keys(decisions)) {
-    const optionId = decisions[roleId];
-    const opts = crisis.options[roleId];
-    const opt = opts?.find(o => o.id === optionId);
-    if (opt) {
-      chosenOptions[roleId] = opt;
-      for (const k of Object.keys(scores)) scores[k] += (opt.scores[k as keyof typeof opt.scores] || 0);
-    }
-  }
-  const chosenIds = Object.values(decisions);
-  for (let interIdx = 0; interIdx < (crisis.interactions || []).length; interIdx++) {
-    const interaction = crisis.interactions[interIdx];
-    if (chosenIds.includes(interaction.pair[0]) && chosenIds.includes(interaction.pair[1])) {
-      triggeredInteractions.push({ ...interaction, _idx: interIdx });
-      for (const k of Object.keys(scores)) scores[k] += (interaction.mod[k as keyof typeof interaction.mod] || 0);
-    }
-  }
-  const synergies = triggeredInteractions.filter(i => i.type === "synergy").length;
-  const conflicts = triggeredInteractions.filter(i => i.type === "conflict").length;
-  for (const k of Object.keys(scores)) scores[k] = Math.max(-30, Math.min(30, scores[k]));
-  const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
-
-  // Base grade from interactions
-  let baseGradeVal: number;
-  if (synergies >= 2 && conflicts === 0) baseGradeVal = 4; // A
-  else if (synergies > conflicts) baseGradeVal = 3; // B
-  else if (synergies === 0 && conflicts === 0) baseGradeVal = 2; // C
-  else if (conflicts > synergies && synergies > 0) baseGradeVal = 1; // D
-  else baseGradeVal = 0; // F
-
-  // Score modifier: strong positive scores bump up, strong negative bump down
-  if (totalScore >= 20) baseGradeVal = Math.min(4, baseGradeVal + 1);
-  else if (totalScore >= 10) baseGradeVal = Math.min(4, baseGradeVal + 0.5);
-  else if (totalScore <= -20) baseGradeVal = Math.max(0, baseGradeVal - 1);
-  else if (totalScore <= -10) baseGradeVal = Math.max(0, baseGradeVal - 0.5);
-
-  const gradeMap: { [key: string]: [string, string] } = {
-    "4": ["A", "Exceptional coordination. Institutional actors reinforced each other and collective impact was strongly positive."],
-    "3.5": ["A-", "Strong coordination with good outcomes. Minor gaps but overall highly effective."],
-    "3": ["B", "Positive coordination. More synergies than conflicts, though some damage accumulated."],
-    "2.5": ["B-", "Moderate coordination. Positive intent but mixed collective outcomes."],
-    "2": ["C", "Isolated action. Each institution acted independently — outcomes reflect individual choices, not coordination."],
-    "1.5": ["C-", "Weak coordination with negative drift. Independent action produced poor collective results."],
-    "1": ["D", "Poor coordination. Actions mostly worked against each other."],
-    "0.5": ["D-", "Very poor coordination. Significant institutional conflicts with damaging outcomes."],
-    "0": ["F", "Coordination failure. Actions actively undermined each other with severe consequences."]
-  };
-
-  const gradeKey = String(Math.round(baseGradeVal * 2) / 2);
-  const [coordinationGrade, coordinationDesc] = gradeMap[gradeKey] || gradeMap["2"];
-  return { scores, triggeredInteractions, chosenOptions, coordinationGrade, coordinationDesc };
-}
-
-function computeCounterfactuals(crisis: Scenario, roles: Role[], decisions: Decisions, currentOutcome: Outcome) {
-  const counterfactuals: any[] = [];
-  for (const roleId of Object.keys(decisions)) {
-    const opts = crisis.options[roleId];
-    const currentOptId = decisions[roleId];
-    for (const opt of opts) {
-      if (opt.id === currentOptId) continue;
-      const altDecisions = { ...decisions, [roleId]: opt.id };
-      const altOutcome = computeOutcome(crisis, altDecisions);
-      const totalCurrent = Object.values(currentOutcome.scores).reduce((a, b) => a + b, 0);
-      const totalAlt = Object.values(altOutcome.scores).reduce((a, b) => a + b, 0);
-      const diff = totalAlt - totalCurrent;
-      // Only show improvements (positive diff) — "what could have gone better"
-      if (diff >= 5) {
-        const role = roles.find(r => r.id === roleId);
-        counterfactuals.push({
-          roleId,
-          roleName: role!.name,
-          roleIcon: role!.icon,
-          roleColor: role!.color,
-          fromOptId: currentOptId,
-          toOptId: opt.id,
-          fromLabel: currentOutcome.chosenOptions[roleId]?.label,
-          toLabel: opt.label,
-          diff,
-          newGrade: altOutcome.coordinationGrade,
-          newInteractions: altOutcome.triggeredInteractions
-        });
-      }
-    }
-  }
-  counterfactuals.sort((a: any, b: any) => b.diff - a.diff);
-  return counterfactuals.slice(0, 3);
-}
 
 // ─── UI HELPERS ──────────────────────────────────────────
 function MetricBar({ label, value, maxVal = 30, icon }: { label: string; value: number; maxVal?: number; icon: string; color?: string }) {
@@ -153,7 +51,7 @@ function RoleCard({ role, isActive, isCompleted }: { role: Role; isActive: boole
   );
 }
 
-export { DEFAULT_ROLES as ROLES, ALL_SCENARIOS, computeOutcome };
+export { DEFAULT_ROLES as ROLES, ALL_SCENARIOS };
 
 // ─── MAIN ────────────────────────────────────────────────
 export default function EpistemicCommonsV2({ onBack }: { onBack: () => void }) {
@@ -184,14 +82,10 @@ export default function EpistemicCommonsV2({ onBack }: { onBack: () => void }) {
 
   useEffect(() => {
     if (phase === "debrief" && outcomes.length > 0) {
-      const gradeToVal: Record<string, number> = { A: 4, "A-": 3.5, B: 3, "B-": 2.5, C: 2, "C-": 1.5, D: 1, "D-": 0.5, F: 0 };
-      const grades = outcomes.map((o: any) => o.coordinationGrade);
-      const avgGradeVal = grades.reduce((s: number, g: string) => s + (gradeToVal[g] ?? 2), 0) / grades.length;
-      const overallGrade = avgGradeVal >= 3.75 ? "A" : avgGradeVal >= 3.25 ? "A-" : avgGradeVal >= 2.75 ? "B" : avgGradeVal >= 2.25 ? "B-" : avgGradeVal >= 1.75 ? "C" : avgGradeVal >= 1.25 ? "C-" : avgGradeVal >= 0.75 ? "D" : avgGradeVal >= 0.25 ? "D-" : "F";
-      let archetype = "The Institutional Fragmentation";
-      if (overallGrade === "A") archetype = "The Aligned Ecosystem";
-      else if (overallGrade === "B") archetype = "The Imperfect Coalition";
-      else if (overallGrade === "C") archetype = "The Fog of Governance";
+      const overallGrade = computeOverallGrade(outcomes.map((o: any) => o.coordinationGrade));
+      // Same rule as the debrief screen. Before the foundation round this event
+      // reported A-, B- and C- as "The Institutional Fragmentation".
+      const archetype = COMMONS_ARCHETYPES[commonsArchetype(overallGrade)].name;
       const totalSynergies = outcomes.reduce((s: number, o: any) => s + o.triggeredInteractions.filter((i: any) => i.type === "synergy").length, 0);
       const totalConflicts = outcomes.reduce((s: number, o: any) => s + o.triggeredInteractions.filter((i: any) => i.type === "conflict").length, 0);
       track("commons_debrief", {
@@ -740,16 +634,11 @@ textarea, input { font-family: 'DM Sans', sans-serif; }
     const totalScores: any = { integrity: 0, trust: 0, legitimacy: 0, rights: 0 };
     playedOutcomes.forEach((o: any) => { for (const k of Object.keys(totalScores)) totalScores[k] += o.scores[k]; });
     const grades = playedOutcomes.map((o: any) => o.coordinationGrade);
-    const gradeToVal: Record<string, number> = { A: 4, "A-": 3.5, B: 3, "B-": 2.5, C: 2, "C-": 1.5, D: 1, "D-": 0.5, F: 0 };
-    const avgGradeVal = grades.length > 0 ? grades.reduce((s: number, g: string) => s + (gradeToVal[g] ?? 2), 0) / grades.length : 2;
-    const overallGrade = avgGradeVal >= 3.75 ? "A" : avgGradeVal >= 3.25 ? "A-" : avgGradeVal >= 2.75 ? "B" : avgGradeVal >= 2.25 ? "B-" : avgGradeVal >= 1.75 ? "C" : avgGradeVal >= 1.25 ? "C-" : avgGradeVal >= 0.75 ? "D" : avgGradeVal >= 0.25 ? "D-" : "F";
+    const overallGrade = computeOverallGrade(grades);
     const gradeColor: string = ({ A: "#10b981", "A-": "#10b981", B: "#06b6d4", "B-": "#06b6d4", C: "#f59e0b", "C-": "#f59e0b", D: "#f97316", "D-": "#f97316", F: "#ef4444" } as Record<string, string>)[overallGrade] || "#64748b";
 
-    let archetype, archetypeDesc, archetypeKey: string;
-    if (overallGrade === "A" || overallGrade === "A-") { archetypeKey = "aligned"; archetype = "The Aligned Ecosystem"; archetypeDesc = "Your institutions found ways to reinforce each other. This is the aspiration of multi-stakeholder governance — achieved in practice by very few systems. The key factor wasn't any single actor's wisdom, but the communication architecture between them."; }
-    else if (overallGrade === "B" || overallGrade === "B-") { archetypeKey = "imperfect"; archetype = "The Imperfect Coalition"; archetypeDesc = "More synergies than conflicts, but gaps remain. This mirrors most successful real-world governance — functional but fragile, with success depending on informal relationships rather than structural design."; }
-    else if (overallGrade === "C" || overallGrade === "C-") { archetypeKey = "fog"; archetype = "The Fog of Governance"; archetypeDesc = "Actions occurred in parallel but didn't compose. Each institution did something reasonable in isolation, but the collective effect was incoherent. This is the default state of AI governance today."; }
-    else { archetypeKey = "fragmentation"; archetype = "The Institutional Fragmentation"; archetypeDesc = "Your institutions actively undermined each other. Actions that made sense from one perspective created cascading problems from another — precisely the failure mode that asymmetric information produces under time pressure."; }
+    const archetypeKey = commonsArchetype(overallGrade);
+    const { name: archetype, desc: archetypeDesc } = COMMONS_ARCHETYPES[archetypeKey];
 
     const totalSynergies = outcomes.reduce((s: number, o: any) => s + o.triggeredInteractions.filter((i: any) => i.type === "synergy").length, 0);
     const totalConflicts = outcomes.reduce((s: number, o: any) => s + o.triggeredInteractions.filter((i: any) => i.type === "conflict").length, 0);

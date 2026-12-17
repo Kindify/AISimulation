@@ -3,8 +3,12 @@ import { useT } from "./useT";
 import { track } from "./analytics";
 import LanguageToggle from "./LanguageToggle";
 import { EVENTS } from "./pacing";
+import { INITIAL_PACING_STATE, biasForSlider, outcomeKey, stepPacing, isPacingGameOver, pacingArchetype, PACING_ARCHETYPES } from "./engine/pacing";
+import type { PacingArchetypeKey } from "./engine/pacing";
 
-const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+const ARCHETYPE_COLOR: Record<PacingArchetypeKey, string> = {
+  captured: "#ef4444", museum: "#3b82f6", discredited: "#f59e0b", adaptive: "#10b981", muddling: "#a855f7",
+};
 
 function GaugeBar({ label, value, color, icon, subtitle }: any) {
   return (
@@ -60,7 +64,7 @@ export default function PacingProblem({ onBack }: { onBack: () => void }) {
   const [animateIn, setAnimateIn] = useState(false);
 
   const [state, setState] = useState({
-    bandwidth: 100, credibility: 60, captureRisk: 15, obsolescenceRisk: 15, publicTrust: 65,
+    ...INITIAL_PACING_STATE,
     history: [] as any[], turn: 0
   });
 
@@ -89,25 +93,22 @@ export default function PacingProblem({ onBack }: { onBack: () => void }) {
 
   const submitChoice = useCallback(() => {
     const ev = EVENTS[currentEvent];
-    const outcomeType = sliderValue < 35 ? "speedOutcome" : sliderValue > 65 ? "rigourOutcome" : "balancedOutcome";
-    const outcome: any = ev[outcomeType as keyof typeof ev];
+    const bias = biasForSlider(sliderValue);
+    const outcomeType = outcomeKey(bias);
+    const outcome: any = ev[outcomeType];
 
     track("pacing_decision", {
       event_id: ev.id,
       event_title: ev.title,
       slider_value: sliderValue,
-      bias: sliderValue < 35 ? "speed" : sliderValue > 65 ? "rigour" : "balanced",
+      bias,
       choice_label: outcome.label,
     });
 
     setState(prev => ({
       ...prev,
-      bandwidth: clamp(prev.bandwidth - ev.bandwidthCost, 0, 100),
-      credibility: clamp(prev.credibility + outcome.credibility, 0, 100),
-      captureRisk: clamp(prev.captureRisk + outcome.capture, 0, 100),
-      obsolescenceRisk: clamp(prev.obsolescenceRisk + outcome.obsolescence, 0, 100),
-      publicTrust: clamp(prev.publicTrust + outcome.publicTrust, 0, 100),
-      history: [...prev.history, { event: ev.title, choice: outcome.label, slider: sliderValue, bias: sliderValue < 35 ? "speed" : sliderValue > 65 ? "rigour" : "balanced", eventId: ev.id, outcomeType }],
+      ...stepPacing(prev, ev, bias),
+      history: [...prev.history, { event: ev.title, choice: outcome.label, slider: sliderValue, bias, eventId: ev.id, outcomeType }],
       turn: prev.turn + 1
     }));
     setOutcomeData({ ...outcome, _eventId: ev.id, _type: outcomeType });
@@ -122,11 +123,11 @@ export default function PacingProblem({ onBack }: { onBack: () => void }) {
 
   const restart = () => {
     setPhase("intro"); setCurrentEvent(0); setSliderValue(50); setShowOutcome(false); setOutcomeData(null);
-    setState({ bandwidth: 100, credibility: 60, captureRisk: 15, obsolescenceRisk: 15, publicTrust: 65, history: [], turn: 0 });
+    setState({ ...INITIAL_PACING_STATE, history: [], turn: 0 });
     setCopied(false); setFeedbackSubmitted(false); setFeedbackThinking(null); setFeedbackUseCase(null); setFeedbackEmail(""); setFeedbackSubmitting(false);
   };
 
-  const gameOver = state.bandwidth <= 0 || state.captureRisk >= 90 || state.obsolescenceRisk >= 90 || state.publicTrust <= 5;
+  const gameOver = isPacingGameOver(state);
   useEffect(() => { if (gameOver && phase === "event") setPhase("debrief"); }, [gameOver, phase]);
 
   useEffect(() => {
@@ -134,11 +135,7 @@ export default function PacingProblem({ onBack }: { onBack: () => void }) {
       const speedChoices = state.history.filter(h => h.bias === "speed").length;
       const balancedChoices = state.history.filter(h => h.bias === "balanced").length;
       const rigourChoices = state.history.filter(h => h.bias === "rigour").length;
-      let archetype = "The Muddling Through";
-      if (state.captureRisk >= 60) archetype = "The Captured Regulator";
-      else if (state.obsolescenceRisk >= 60) archetype = "The Museum Piece";
-      else if (state.publicTrust <= 25) archetype = "The Discredited Authority";
-      else if (state.credibility >= 50 && state.captureRisk < 40 && state.obsolescenceRisk < 40) archetype = "The Adaptive Institution";
+      const archetype = PACING_ARCHETYPES[pacingArchetype(state)].name;
       track("pacing_debrief", {
         archetype,
         bandwidth: state.bandwidth,
@@ -228,12 +225,9 @@ export default function PacingProblem({ onBack }: { onBack: () => void }) {
     const rigourChoices = state.history.filter(h => h.bias === "rigour").length;
     const balancedChoices = state.history.filter(h => h.bias === "balanced").length;
 
-    let archetype: string, archetypeDesc: string, archetypeColor: string, archetypeKey: string;
-    if (state.captureRisk >= 60) { archetypeKey = "captured"; archetype = "The Captured Regulator"; archetypeDesc = "Your institution became an extension of the industries it was meant to oversee. Speed without sufficient safeguards eroded independence. This mirrors real patterns seen in financial regulation pre-2008 and telecom oversight in the 1990s."; archetypeColor = "#ef4444"; }
-    else if (state.obsolescenceRisk >= 60) { archetypeKey = "museum"; archetype = "The Museum Piece"; archetypeDesc = "Your institution produced excellent analysis that arrived too late to matter. By the time your frameworks were published, the technology had moved on. This is the trajectory of many international standards bodies confronting rapid technological change."; archetypeColor = "#3b82f6"; }
-    else if (state.publicTrust <= 25) { archetypeKey = "discredited"; archetype = "The Discredited Authority"; archetypeDesc = "Your institution lost the public mandate needed to govern effectively. Without democratic legitimacy, even good policy can't be implemented. This reflects the challenge facing institutions like the WHO during contested crises."; archetypeColor = "#f59e0b"; }
-    else if (state.credibility >= 50 && state.captureRisk < 40 && state.obsolescenceRisk < 40) { archetypeKey = "adaptive"; archetype = "The Adaptive Institution"; archetypeDesc = "You managed the impossible balance — maintaining enough speed to stay relevant while preserving enough rigour to stay credible. This is rare in practice, but institutions like DARPA and certain central banks have achieved it in narrow domains."; archetypeColor = "#10b981"; }
-    else { archetypeKey = "muddling"; archetype = "The Muddling Through"; archetypeDesc = "You avoided catastrophic failure but accumulated damage on all fronts. This is the most common real-world outcome — institutions that survive but gradually lose effectiveness. Reform becomes harder the longer this state persists."; archetypeColor = "#a855f7"; }
+    const archetypeKey = pacingArchetype(state);
+    const { name: archetype, desc: archetypeDesc } = PACING_ARCHETYPES[archetypeKey];
+    const archetypeColor = ARCHETYPE_COLOR[archetypeKey];
 
     const resultText = [
       `🏛️ INSTITUTIONAL STRESS TEST — The Pacing Problem Simulator`,

@@ -375,3 +375,47 @@ against 9.3%, 54.9%, and a highest single option of 68%.
   levels in 56% of those games, against 39% in step 1. Synthetic games: 23%, against 8%.
 - When the video is authentic, the regulator's and the platform's own best choice is still the
   public's best every time. The gap for those two roles comes from synthetic games only.
+
+### Step 2b: the screens
+
+**What was built**
+
+- The whole game in `src/v2/`, from the role pick to "play again", in both languages. Largest
+  file: 110 lines. It opens only from `?v2=1` (`?v2=1&lang=fr` for French). No home card.
+- Version 1: the only file touched is `src/App.tsx`, which reads `?v2=1` and loads version 2 on
+  demand. The home page and every version 1 screen are as they were, and the foundation snapshot
+  passes untouched.
+- `tests/v2.games.snapshot.test.ts` pins 20 seeded games (numbers and ids, no wording).
+- Sample games and mocks regenerated. New seeds (9, 47, 45), because the old ones no longer
+  showed what each sample is for. The entry mock is gone, since there is no card.
+- Analytics: `v2_start`, `v2_share`, `v2_commit`, `v2_predictions`, `v2_reveal`, `v2_numbers`,
+  `v2_replay`, `v2_feedback_submitted`. None of them carries whether the video was real.
+- The feedback form posts to the existing Netlify form with `tool` = `governance-v2`. Every
+  field it sends is already declared in `index.html`.
+
+**Decisions not in the mocks**
+
+- The pick screen carries the title and "About 10 minutes", because there is no card to say it.
+  The card's description (`entry.desc`) stays in the strings, unused, for a later card.
+- Each screen after the pick shows "Step n of 8". A Back link works until the share is confirmed,
+  and not after, so nobody can see what was shared and then change their own share.
+- In the reveal, the player's own role comes last at every width, not only on a phone.
+- Version 2 has its own feedback wording, because version 1's contains em dashes.
+- If the feedback cannot be sent, the form says so and can be sent again.
+- French screens use non-breaking spaces before `:`, `;`, `?`, `!`, `%` and inside guillemets,
+  added when the text loads. The JSON keeps plain spaces.
+
+**Playtest.** Eight full games in the dev server, driven by a script in headless Chrome: four in
+English and four in French, each role once per language, half at 390x844 and half at 1440x900.
+Every line the engine expects was on screen. No sideways scroll, every button and choice at
+least 43 px high (except the EN/FR toggle, which is version 1's and smaller), focus moves to each new heading, radios work from the keyboard, the truth and
+the numbers never show early. All eight events arrived at a local listener. The only console
+message was the feedback failure that the script forced on purpose.
+
+**Not done**
+
+- No person has played it yet, and it has not been tried on a real phone or with a screen reader.
+- Feedback was tested against a stand-in, because Netlify forms do not run in the dev server. Send
+  one real response from a deployed copy.
+- The French needs a read by a Québec French speaker.
+- Lint gives two warnings (fast refresh, `src/v2/ui.tsx`), no errors.

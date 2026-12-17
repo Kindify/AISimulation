@@ -1,12 +1,14 @@
-// Version 2, step 1: the text of every screen of one game, in order, built from
-// the engine, the scenario text and the screen strings. The sample games
+// Version 2: the text of every screen of one game, in order, built from the
+// engine, the scenario text and the screen strings. The sample games
 // (scripts/v2-samples.mjs) print it as plain text; the mocks (scripts/v2-mocks.mjs)
-// lay it out as static pages. Step 2 builds the real screens to match.
+// lay it out as static pages. The real screens are in src/v2/; both use
+// src/v2/text.ts for the parts that need joining.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { play, findItem } from "../src/engine/v2/engine.ts";
+import { play } from "../src/engine/v2/engine.ts";
 import { viewFor } from "../src/engine/v2/view.ts";
 import { localize, accountAfter, resultsInWords } from "../src/engine/v2/narrative.ts";
+import { fill, ifNobodyShared, numbersView, rolesYoursLast } from "../src/v2/text.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const json = path => JSON.parse(readFileSync(`${root}${path}`, "utf8"));
@@ -19,9 +21,6 @@ export function load(lang, slug = "synthetic-candidate") {
     strings: json(`src/v2/strings/${lang}.json`),
   };
 }
-
-const fill = (template, vars = {}) => template.replace(/\{(\w+)\}/g, (_, k) => String(vars[k]));
-const signed = n => (n > 0 ? `+${n}` : n < 0 ? `\u2212${Math.abs(n)}` : "0");
 
 /**
  * Every screen of one game. `input` is the engine input plus `predictions`.
@@ -40,11 +39,9 @@ export function buildScreens(lang, input) {
   const screens = [];
   const screen = (id, title, blocks) => screens.push({ id, title, blocks });
 
-  screen("entry", s.entry.title, [
-    { t: "entry", tag: s.entry.tag, title: s.entry.title, desc: s.entry.desc, time: s.entry.time },
-  ]);
-
+  // No entry card: version 2 opens on the role pick, from ?v2=1.
   screen("pick", s.pick.heading, [
+    { t: "eyebrow", text: `${s.entry.title} · ${s.entry.time}` },
     { t: "h", text: s.pick.heading },
     { t: "p", text: s.pick.intro },
     ...model.roles.map(r => ({ t: "role", role: r.id, name: name(r.id), line: text.roles[r.id].brief, on: r.id === me, action: s.pick.choose })),
@@ -120,13 +117,14 @@ export function buildScreens(lang, input) {
     const share = result.shares.find(x => x.item === itemId);
     return share ? fill(s.reveal.sharedWith, { role: nameIn(share.to) }) : null;
   };
+  const yoursLast = rolesYoursLast(file, me).map(id => model.roles.find(r => r.id === id));
   const sections = [
-    { id: "knew", title: s.reveal.knew, blocks: model.roles.map(r => ({
+    { id: "knew", title: s.reveal.knew, blocks: yoursLast.map(r => ({
       t: "knew", role: r.id, name: name(r.id), you: r.id === me ? s.common.you : null,
       items: r.items.map(i => ({ text: r.id === me ? text.items[i.id][result.state].text : text.told[i.id][result.state], shared: sharedTag(i.id) })),
     })) },
     { id: "chose", title: s.reveal.chose, blocks: [
-      ...model.roles.map(r => {
+      ...yoursLast.map(r => {
         const predicted = r.id === me ? undefined : input.predictions?.[r.id] ?? null;
         return {
           t: "chose", role: r.id, name: name(r.id), you: r.id === me ? s.common.you : null, label: label(result.choices[r.id]),
@@ -145,23 +143,16 @@ export function buildScreens(lang, input) {
     ] },
   ];
   if (result.noShare.differs) {
-    const changed = result.noShare.changed.map(r => fill(s.reveal.ifNobodyChoice, { role: name(r), a: label(result.noShare.choices[r]), b: label(result.choices[r]) }));
     sections.push({ id: "ifNobody", title: s.reveal.ifNobody, blocks: [
-      { t: "p", text: changed.length ? changed.join(" ") : s.reveal.ifNobodySame },
+      { t: "p", text: ifNobodyShared(file, s, result) },
       { t: "result", label: s.reveal.ifNobodyPublic, text: text.publicLevels[result.noShare.publicLevel], level: result.noShare.publicLevel },
     ] });
   }
-  const myRole = model.roles.find(r => r.id === me);
+  const view = numbersView(file, s, result);
   const numbers = [
     { t: "p", text: s.numbers.intro },
-    { t: "table", title: s.numbers.yours, rows: [...myRole.measures.map(m => [text.roles[me].measures[m], signed(result.roles[me].result[m])]), [s.numbers.total, signed(result.roles[me].total)]] },
-    { t: "table", title: s.numbers.public, rows: [...model.publicMeasures.map(m => [text.publicMeasures[m], signed(result.public[m])]), [s.numbers.total, signed(result.publicTotal)]] },
-    { t: "list", title: s.numbers.combined, items: result.interactions.map(id => text.interactions[id].label) },
-    { t: "list", title: s.numbers.sharing, items: [
-      ...result.shares.map(x => fill(s.numbers.shareCost, { role: name(x.from), n: signed(Object.values(findItem(model, x.item).item.versions[result.state].cost).reduce((a, b) => a + b, 0)) })),
-      fill(s.numbers.withoutSharing, { n: signed(result.noShare.publicTotal) }),
-    ] },
-    { t: "list", title: s.numbers.belief, items: model.roles.map(r => fill(s.numbers.beliefRow, { role: name(r.id), before: Math.round(100 * result.beliefs[r.id].before), after: Math.round(100 * result.beliefs[r.id].after) })) },
+    ...view.tables.map(x => ({ t: "table", ...x })),
+    ...view.lists.map(x => ({ t: "list", ...x })),
   ];
   screen("reveal", s.reveal.heading, [
     { t: "seat", role: me, name: seat.me.name },
@@ -187,19 +178,19 @@ export const SAMPLE_GAMES = [
   {
     slug: "1-ailab-synthetic",
     note: "AI Lab, video synthetic",
-    input: { state: "synthetic", seed: 4, humanRole: "ailab", humanShare: { item: "lab_signature", to: "regulator" }, humanChoice: "lab_private",
+    input: { state: "synthetic", seed: 9,humanRole: "ailab", humanShare: { item: "lab_signature", to: "regulator" }, humanChoice: "lab_private",
       predictions: { regulator: "reg_wait", platform: "plat_label", journalist: "jour_source" } },
   },
   {
     slug: "2-platform-authentic",
     note: "Platform, video authentic (a wrong lead, shared between two computer roles, makes it worse)",
-    input: { state: "authentic", seed: 3, humanRole: "platform", humanShare: null, humanChoice: "plat_label",
+    input: { state: "authentic", seed: 47,humanRole: "platform", humanShare: null, humanChoice: "plat_label",
       predictions: { regulator: "reg_wait", journalist: "jour_break", ailab: "lab_silent" } },
   },
   {
     slug: "3-regulator-sharing-changes-outcome",
     note: "Regulator, video authentic, the player's share changes the outcome",
-    input: { state: "authentic", seed: 51, humanRole: "regulator", humanShare: { item: "reg_complaint", to: "journalist" }, humanChoice: "reg_wait",
+    input: { state: "authentic", seed: 45,humanRole: "regulator", humanShare: { item: "reg_complaint", to: "journalist" }, humanChoice: "reg_wait",
       predictions: { platform: "plat_none", journalist: "jour_source", ailab: "lab_silent" } },
   },
 ];

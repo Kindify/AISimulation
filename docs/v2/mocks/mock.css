@@ -46,7 +46,6 @@ ul.items{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px}ul.items 
 table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:5px 0;border-bottom:1px solid var(--line);color:var(--soft)}td:last-child{text-align:right;font-family:"Space Mono",monospace;color:var(--text)}
 tr:last-child td{border-bottom:0;color:var(--text);font-weight:700}
 .q{display:flex;gap:12px}.q i{font-family:"Instrument Serif",Georgia,serif;font-size:28px;font-style:normal;color:var(--accent);line-height:1}
-.entry{max-width:420px}
 .grid{display:block}
 @media (min-width:900px){
   main{padding:40px 24px 72px}

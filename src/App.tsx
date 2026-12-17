@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { useT } from "./useT";
 import PacingProblem from "./PacingProblem";
 import EpistemicCommonsV2 from "./EpistemicCommons";
@@ -165,9 +165,21 @@ function Home({ onSelect }: { onSelect: (tool: string) => void }) {
   );
 }
 
-export default function App() {
-  const [tool, setTool] = useState<string | null>(null);
+// Version 2 of the Governance Game has no card yet: ?v2=1 is the only way in. It loads on demand.
+const GameV2 = lazy(() => import("./v2/GameV2"));
+const openedAsV2 = new URLSearchParams(window.location.search).get("v2") === "1";
 
+/** Leave version 2: the home page, with ?v2 taken out of the address. */
+function dropV2FromUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("v2");
+  window.history.replaceState(null, "", url);
+}
+
+export default function App() {
+  const [tool, setTool] = useState<string | null>(openedAsV2 ? "v2" : null);
+
+  if (tool === "v2") return <Suspense fallback={null}><GameV2 onHome={() => { dropV2FromUrl(); setTool(null); window.scrollTo(0, 0); }} /></Suspense>;
   if (tool === "pacing") return <PacingProblem onBack={() => setTool(null)} />;
   if (tool === "commons") return <EpistemicCommonsV2 onBack={() => setTool(null)} />;
   if (tool === "quick") return <QuickPlay onBack={() => setTool(null)} onFullPlay={() => setTool("commons")} />;

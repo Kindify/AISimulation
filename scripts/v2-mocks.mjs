@@ -1,4 +1,4 @@
-// Version 2, step 1: static mocks of every screen, no React and no script in the pages.
+// Version 2: static mocks of every screen, no React and no script in the pages.
 //   npm run v2:mocks        writes docs/v2/mocks/
 // One page per screen per language, laid out by one stylesheet that works at
 // 390x844 and at 1440x900. index.html lists them; each "both sizes" page frames
@@ -62,7 +62,6 @@ ul.items{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px}ul.items 
 table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:5px 0;border-bottom:1px solid var(--line);color:var(--soft)}td:last-child{text-align:right;font-family:"Space Mono",monospace;color:var(--text)}
 tr:last-child td{border-bottom:0;color:var(--text);font-weight:700}
 .q{display:flex;gap:12px}.q i{font-family:"Instrument Serif",Georgia,serif;font-size:28px;font-style:normal;color:var(--accent);line-height:1}
-.entry{max-width:420px}
 .grid{display:block}
 @media (min-width:900px){
   main{padding:40px 24px 72px}
@@ -76,7 +75,6 @@ tr:last-child td{border-bottom:0;color:var(--text);font-weight:700}
 function block(b) {
   const c = b.role ? ` style="--c:var(--${b.role})"` : "";
   switch (b.t) {
-    case "entry": return `<div class="card entry"><span class="tag">${esc(b.tag)}</span><h3 style="font-size:19px;margin-top:6px">${esc(b.title)}</h3><p>${esc(b.desc)}</p><p class="small">${esc(b.time)}</p></div>`;
     case "eyebrow": return `<div class="eyebrow">${esc(b.text)}</div>`;
     case "h": return `<h1>${esc(b.text)}</h1>`;
     case "sub": return `<h2>${esc(b.text)}</h2>`;
@@ -144,7 +142,8 @@ const index = [];
 for (const lang of ["en", "fr"]) {
   mkdirSync(`${out}${lang}`, { recursive: true });
   const { screens } = buildScreens(lang, game.input);
-  screens.forEach((sc, i) => {
+  screens.forEach((sc, index0) => {
+    const i = index0 + 1;
     const name = `${i}-${sc.id}`;
     writeFileSync(`${out}${lang}/${name}.html`, page(lang, `${i}. ${sc.title}`, layout(sc.blocks)));
     writeFileSync(`${out}${lang}/${name}.sizes.html`, `<!doctype html>

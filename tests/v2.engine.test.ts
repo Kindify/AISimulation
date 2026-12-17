@@ -2,7 +2,7 @@
  * Version 2 engine: same input gives the same game, a seat's view leaks nothing,
  * the "if nobody had shared" replay is the same game minus the sharing, and the
  * validator catches each kind of broken file.
- * The 20-game snapshot comes in step 2, once the numbers are approved.
+ * Twenty whole games are pinned in v2.games.snapshot.test.ts.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

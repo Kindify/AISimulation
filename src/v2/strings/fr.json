@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "tag": "SOLO",
+    "title": "Le jeu de la gouvernance de l'IA : nouvelle version (aperçu)",
+    "desc": "Prenez un siège dans une crise. L'ordinateur joue les trois autres. Décidez quoi partager, devinez ce que feront les autres, puis voyez ce qui s'est passé et pourquoi.",
+    "time": "Environ 10 minutes"
+  },
+  "common": {
+    "continue": "Continuer",
+    "back": "Retour",
+    "you": "Vous",
+    "step": "Étape {n} de {total}"
+  },
+  "pick": {
+    "heading": "Choisissez un rôle",
+    "intro": "Vous prenez un siège. L'ordinateur joue les trois autres. Chaque siège sait quelque chose que les autres ignorent.",
+    "choose": "Jouer ce rôle",
+    "surprise": "Surprenez-moi"
+  },
+  "briefing": {
+    "heading": "Ce que tout le monde sait",
+    "everyone": "Tout le monde voit ceci.",
+    "stakes": "L'enjeu",
+    "next": "Voir ce que personne d'autre ne sait"
+  },
+  "intel": {
+    "heading": "Vos renseignements privés",
+    "only": "Personne d'autre ne voit ceci.",
+    "others": "Ce que détiennent les autres",
+    "locked": "Verrouillé",
+    "next": "Décider quoi partager"
+  },
+  "share": {
+    "heading": "Partager ou se taire",
+    "intro": "Vous pouvez partager un élément avec un autre rôle, ou ne rien partager. Les trois autres prennent la même décision en ce moment.",
+    "cost": "Ce qu'il vous en coûte de le partager",
+    "with": "Partager avec",
+    "none": "Ne rien partager",
+    "confirm": "Confirmer",
+    "youShared": "Vous avez partagé ceci avec {role} :",
+    "youQuiet": "Vous n'avez rien partagé.",
+    "received": "Ce qu'on a partagé avec vous",
+    "from": "Transmis par {role} :",
+    "nothing": "Personne n'a rien partagé avec vous.",
+    "next": "Anticiper les autres"
+  },
+  "predict": {
+    "heading": "Anticipez",
+    "intro": "Avant de choisir, dites ce que fera chacun des autres. Un seul toucher par rôle.",
+    "skip": "Passer cette étape",
+    "next": "Faire votre choix"
+  },
+  "commit": {
+    "heading": "Décidez",
+    "intro": "Choisissez votre option. Les autres choisissent en ce moment, et personne ne voit un choix avant que les quatre soient faits.",
+    "confirm": "Arrêter ce choix"
+  },
+  "reveal": {
+    "heading": "Le dévoilement",
+    "knew": "Ce que chaque rôle savait",
+    "sharedWith": "Partagé avec {role}",
+    "kept": "Gardé pour soi",
+    "chose": "Ce que chaque rôle a choisi",
+    "predicted": "Votre prévision : {option}",
+    "right": "Juste",
+    "wrong": "Raté",
+    "noPrediction": "Aucune prévision",
+    "score": "Vous avez vu juste {n} fois sur {total}.",
+    "truth": "La vérité",
+    "after": "72 heures plus tard",
+    "results": "Deux résultats",
+    "yours": "Votre institution",
+    "public": "Le public",
+    "ifNobody": "Si personne n'avait rien partagé",
+    "ifNobodyChoice": "{role} aurait choisi « {a} » plutôt que « {b} ».",
+    "ifNobodySame": "Tous les choix auraient été les mêmes.",
+    "ifNobodyPublic": "Et alors, pour le public :",
+    "next": "Ouvrir la suite",
+    "numbers": "Voir les chiffres",
+    "talk": "Parlons-en"
+  },
+  "numbers": {
+    "heading": "Les chiffres",
+    "intro": "Chaque choix et chaque combinaison ajoute ou retire des points à ces mesures. Au-dessus de zéro, c'est mieux.",
+    "yours": "Votre institution",
+    "public": "Le public",
+    "total": "Total",
+    "combined": "Les combinaisons qui ont joué",
+    "sharing": "Le partage",
+    "shareCost": "{role} : coût du partage, {n}",
+    "belief": "Probabilité que la vidéo soit synthétique, selon chaque rôle",
+    "beliefRow": "{role} : {before} % avant le partage, {after} % après",
+    "withoutSharing": "Total du public si personne n'avait rien partagé : {n}"
+  },
+  "talk": {
+    "heading": "Parlons-en",
+    "again": "Rejouer dans un autre rôle",
+    "back": "Retour à l'accueil"
+  }
+}

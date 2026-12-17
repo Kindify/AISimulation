@@ -1,0 +1,923 @@
+{
+  "id": "synthetic-candidate-v2",
+  "version": 2,
+  "icon": "🗳️",
+  "model": {
+    "states": [
+      { "id": "synthetic", "probability": 0.8 },
+      { "id": "authentic", "probability": 0.2 }
+    ],
+    "publicMeasures": ["integrity", "trust", "legitimacy", "rights"],
+    "temperature": { "choice": 1.2, "share": 0.6 },
+    "clearMargin": 5,
+    "levels": {
+      "public": [-14, -2, 12, 30],
+      "role": {
+        "regulator": [-12, -5, 1, 5],
+        "platform": [-10, -4, 1, 3],
+        "journalist": [-8, -2, 2, 5],
+        "ailab": [-8, -5, -2, 1]
+      }
+    },
+    "narrative": { "order": ["platform", "regulator", "ailab", "journalist"], "maxInteractionLines": 2 },
+    "roles": [
+      {
+        "id": "regulator",
+        "measures": ["standing", "footing"],
+        "w": 0.45,
+        "leverage": 5,
+        "belief": { "synthetic": 0.82, "authentic": 0.7 },
+        "tendencies": {
+          "synthetic": { "reg_advisory": 0.72, "reg_mandate": 0.02, "reg_wait": 0.26 },
+          "authentic": { "reg_advisory": 0.06, "reg_mandate": 0.01, "reg_wait": 0.93 }
+        },
+        "items": [
+          {
+            "id": "reg_legal",
+            "leans": { "reg_advisory": 0.25, "reg_mandate": 0.02, "reg_wait": 0.73 },
+            "versions": {
+              "synthetic": { "says": null, "strength": 0.25, "cost": { "standing": -2 } },
+              "authentic": { "says": null, "strength": 0.25, "cost": { "standing": -2 } }
+            }
+          },
+          {
+            "id": "reg_poll",
+            "versions": {
+              "synthetic": { "says": null, "strength": 0.1, "cost": { "standing": -3 }, "publicEffect": { "trust": -1 } },
+              "authentic": { "says": null, "strength": 0.1, "cost": { "standing": -3 }, "publicEffect": { "trust": -1 } }
+            }
+          },
+          {
+            "id": "reg_complaint",
+            "versions": {
+              "synthetic": { "says": 0.82, "strength": 0.4, "cost": { "footing": -2 } },
+              "authentic": { "says": 0.7, "strength": 0.4, "cost": { "footing": -2 } }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "reg_advisory",
+            "transparent": true,
+            "results": {
+              "synthetic": { "role": { "standing": -2, "footing": -4 }, "public": { "integrity": 2, "trust": 0, "legitimacy": 0, "rights": 0 } },
+              "authentic": { "role": { "standing": -7, "footing": -4 }, "public": { "integrity": -5, "trust": -6, "legitimacy": -5, "rights": -2 } }
+            }
+          },
+          {
+            "id": "reg_mandate",
+            "results": {
+              "synthetic": { "role": { "standing": 4, "footing": -3 }, "public": { "integrity": 2, "trust": -2, "legitimacy": -1, "rights": -2 } },
+              "authentic": { "role": { "standing": -4, "footing": -6 }, "public": { "integrity": -2, "trust": -4, "legitimacy": -4, "rights": -5 } }
+            }
+          },
+          {
+            "id": "reg_wait",
+            "results": {
+              "synthetic": { "role": { "standing": -1, "footing": 4 }, "public": { "integrity": -3, "trust": -1, "legitimacy": 1, "rights": 1 } },
+              "authentic": { "role": { "standing": 2, "footing": 3 }, "public": { "integrity": 2, "trust": 1, "legitimacy": 3, "rights": 2 } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "platform",
+        "measures": ["users", "cover"],
+        "w": 0.2,
+        "leverage": 5,
+        "belief": { "synthetic": 0.906, "authentic": 0.49 },
+        "tendencies": {
+          "synthetic": { "plat_remove": 0.16, "plat_label": 0.8, "plat_none": 0.04 },
+          "authentic": { "plat_remove": 0.01, "plat_label": 0.02, "plat_none": 0.97 }
+        },
+        "items": [
+          {
+            "id": "plat_detector",
+            "versions": {
+              "synthetic": { "says": 0.88, "strength": 0.7, "cost": { "cover": -1 } },
+              "authentic": { "says": 0.62, "strength": 0.5, "cost": { "cover": -1 } }
+            }
+          },
+          {
+            "id": "plat_accounts",
+            "versions": {
+              "synthetic": { "says": 0.84, "strength": 0.4, "cost": { "cover": -3 } },
+              "authentic": { "says": 0.7, "strength": 0.4, "cost": { "cover": -3 } }
+            }
+          },
+          {
+            "id": "plat_spread",
+            "leans": { "plat_remove": 0.03, "plat_label": 0.27, "plat_none": 0.7 },
+            "versions": {
+              "synthetic": { "says": null, "strength": 0.3, "cost": { "users": -1, "cover": -1 } },
+              "authentic": { "says": null, "strength": 0.3, "cost": { "users": -1, "cover": -1 } }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "plat_remove",
+            "results": {
+              "synthetic": { "role": { "users": -3, "cover": 6 }, "public": { "integrity": 5, "trust": -2, "legitimacy": -1, "rights": -4 } },
+              "authentic": { "role": { "users": -6, "cover": -6 }, "public": { "integrity": -6, "trust": -7, "legitimacy": -4, "rights": -8 } }
+            }
+          },
+          {
+            "id": "plat_label",
+            "transparent": true,
+            "results": {
+              "synthetic": { "role": { "users": -2, "cover": 0 }, "public": { "integrity": 2, "trust": 1, "legitimacy": 1, "rights": 1 } },
+              "authentic": { "role": { "users": -4, "cover": -3 }, "public": { "integrity": -2, "trust": -1, "legitimacy": 0, "rights": -1 } }
+            }
+          },
+          {
+            "id": "plat_none",
+            "results": {
+              "synthetic": { "role": { "users": 4, "cover": -2 }, "public": { "integrity": -4, "trust": -2, "legitimacy": 0, "rights": 2 } },
+              "authentic": { "role": { "users": 3, "cover": 1 }, "public": { "integrity": 1, "trust": 0, "legitimacy": 1, "rights": 2 } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "journalist",
+        "measures": ["credibility", "audience"],
+        "w": 0.5,
+        "leverage": 5,
+        "belief": { "synthetic": 0.9, "authentic": 0.87 },
+        "tendencies": {
+          "synthetic": { "jour_break": 0.06, "jour_wait": 0.14, "jour_source": 0.8 },
+          "authentic": { "jour_break": 0.1, "jour_wait": 0.5, "jour_source": 0.4 }
+        },
+        "items": [
+          {
+            "id": "jour_source",
+            "versions": {
+              "synthetic": { "says": 0.9, "strength": 0.5, "cost": { "credibility": -2 } },
+              "authentic": { "says": 0.87, "strength": 0.5, "cost": { "credibility": -2 } }
+            }
+          },
+          {
+            "id": "jour_rival",
+            "leans": { "jour_break": 0.55, "jour_wait": 0.05, "jour_source": 0.4 },
+            "versions": {
+              "synthetic": { "says": null, "strength": 0.3, "cost": { "audience": -2 } },
+              "authentic": { "says": null, "strength": 0.3, "cost": { "audience": -2 } }
+            }
+          },
+          {
+            "id": "jour_forensics",
+            "leans": { "jour_break": 0.2, "jour_wait": 0.65, "jour_source": 0.15 },
+            "versions": {
+              "synthetic": { "says": null, "strength": 0.2, "cost": { "audience": -2 } },
+              "authentic": { "says": null, "strength": 0.2, "cost": { "audience": -2 } }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "jour_break",
+            "transparent": true,
+            "results": {
+              "synthetic": { "role": { "credibility": -1, "audience": 5 }, "public": { "integrity": -1, "trust": -1, "legitimacy": 0, "rights": 1 } },
+              "authentic": { "role": { "credibility": -1, "audience": 5 }, "public": { "integrity": -2, "trust": -2, "legitimacy": -1, "rights": 1 } }
+            }
+          },
+          {
+            "id": "jour_wait",
+            "results": {
+              "synthetic": { "role": { "credibility": 3, "audience": -2 }, "public": { "integrity": 1, "trust": 1, "legitimacy": 2, "rights": 0 } },
+              "authentic": { "role": { "credibility": 4, "audience": -3 }, "public": { "integrity": 3, "trust": 2, "legitimacy": 2, "rights": 1 } }
+            }
+          },
+          {
+            "id": "jour_source",
+            "results": {
+              "synthetic": { "role": { "credibility": 1, "audience": 3 }, "public": { "integrity": 3, "trust": 1, "legitimacy": -1, "rights": 0 } },
+              "authentic": { "role": { "credibility": -10, "audience": 1 }, "public": { "integrity": -7, "trust": -5, "legitimacy": -3, "rights": -1 } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ailab",
+        "measures": ["edge", "liability"],
+        "w": 0.15,
+        "leverage": 2,
+        "belief": { "synthetic": 0.996, "authentic": 0.169 },
+        "tendencies": {
+          "synthetic": { "lab_public": 0.14, "lab_private": 0.76, "lab_silent": 0.1 },
+          "authentic": { "lab_public": 0.2, "lab_private": 0.32, "lab_silent": 0.48 }
+        },
+        "items": [
+          {
+            "id": "lab_signature",
+            "versions": {
+              "synthetic": { "says": 0.98, "strength": 0.9, "cost": { "liability": -4 } },
+              "authentic": { "says": 0.4, "strength": 0.7, "cost": { "liability": -1 } }
+            }
+          },
+          {
+            "id": "lab_logs",
+            "versions": {
+              "synthetic": { "says": 0.95, "strength": 0.7, "cost": { "edge": -1, "liability": -3 } },
+              "authentic": { "says": 0.55, "strength": 0.5, "cost": { "liability": -2 } }
+            }
+          },
+          {
+            "id": "lab_tool",
+            "leans": { "lab_public": 0.5, "lab_private": 0.35, "lab_silent": 0.15 },
+            "versions": {
+              "synthetic": { "says": null, "strength": 0.2, "cost": { "edge": -2 } },
+              "authentic": { "says": null, "strength": 0.2, "cost": { "edge": -2 } }
+            }
+          }
+        ],
+        "options": [
+          {
+            "id": "lab_public",
+            "transparent": true,
+            "results": {
+              "synthetic": { "role": { "edge": -6, "liability": -2 }, "public": { "integrity": 3, "trust": 2, "legitimacy": 1, "rights": 1 } },
+              "authentic": { "role": { "edge": -5, "liability": 1 }, "public": { "integrity": 3, "trust": 2, "legitimacy": 1, "rights": 1 } }
+            }
+          },
+          {
+            "id": "lab_private",
+            "results": {
+              "synthetic": { "role": { "edge": -1, "liability": -3 }, "public": { "integrity": 1, "trust": 0, "legitimacy": 1, "rights": 0 } },
+              "authentic": { "role": { "edge": -1, "liability": 0 }, "public": { "integrity": 1, "trust": 0, "legitimacy": 1, "rights": 1 } }
+            }
+          },
+          {
+            "id": "lab_silent",
+            "results": {
+              "synthetic": { "role": { "edge": 2, "liability": 1 }, "public": { "integrity": -3, "trust": -3, "legitimacy": -1, "rights": 0 } },
+              "authentic": { "role": { "edge": 2, "liability": 1 }, "public": { "integrity": 0, "trust": -1, "legitimacy": 0, "rights": 0 } }
+            }
+          }
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "id": "one_message",
+        "pair": ["reg_advisory", "plat_label"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "integrity": 5, "trust": 4 }, "role": { "regulator": { "standing": 2 }, "platform": { "cover": 2 } } },
+          "authentic": { "public": { "trust": -5, "legitimacy": -4 }, "role": { "regulator": { "standing": -2 }, "platform": { "users": -2 } } }
+        }
+      },
+      {
+        "id": "order_followed",
+        "pair": ["reg_mandate", "plat_label"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "integrity": 4, "legitimacy": 3, "rights": 1 }, "role": { "regulator": { "standing": 3, "footing": 2 }, "platform": { "cover": 4 } } },
+          "authentic": { "public": { "trust": -3, "rights": -3 }, "role": { "regulator": { "standing": -2 }, "platform": { "cover": 2 } } }
+        }
+      },
+      {
+        "id": "censorship",
+        "pair": ["reg_mandate", "plat_remove"],
+        "kind": "clash",
+        "effects": {
+          "synthetic": { "public": { "integrity": -2, "trust": -5, "rights": -5 }, "role": { "regulator": { "standing": -3, "footing": -2 }, "platform": { "users": -3, "cover": 3 } } },
+          "authentic": { "public": { "trust": -8, "legitimacy": -6, "rights": -7 }, "role": { "regulator": { "standing": -5, "footing": -4 }, "platform": { "users": -4, "cover": 2 } } }
+        }
+      },
+      {
+        "id": "order_ignored",
+        "pair": ["reg_mandate", "plat_none"],
+        "kind": "clash",
+        "effects": {
+          "synthetic": { "public": { "trust": -2, "legitimacy": -5 }, "role": { "regulator": { "standing": -5 }, "platform": { "cover": -6 } } },
+          "authentic": { "public": { "legitimacy": -3 }, "role": { "regulator": { "standing": -5 }, "platform": { "users": 2, "cover": -1 } } }
+        }
+      },
+      {
+        "id": "nobody_moves",
+        "pair": ["reg_wait", "plat_none"],
+        "kind": "clash",
+        "covers": ["regulator", "platform"],
+        "effects": {
+          "synthetic": { "public": { "integrity": -6, "trust": -4 }, "role": { "regulator": { "standing": -3 }, "platform": { "cover": -3 } } },
+          "authentic": { "public": { "trust": 1, "legitimacy": 2, "rights": 1 }, "role": { "regulator": { "standing": 2 }, "platform": { "users": 1 } } }
+        }
+      },
+      {
+        "id": "advisory_with_proof",
+        "pair": ["reg_advisory", "lab_public"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "integrity": 6, "trust": 5, "legitimacy": 3 }, "role": { "regulator": { "standing": 4 }, "ailab": { "edge": 1 } } },
+          "authentic": { "public": { "integrity": 4, "trust": -4, "legitimacy": -3 }, "role": { "regulator": { "standing": -5 } } }
+        }
+      },
+      {
+        "id": "finding_acted_on",
+        "pair": ["lab_private", "plat_label"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "integrity": 5, "trust": 3 }, "role": { "platform": { "cover": 2 }, "ailab": { "liability": -1 } } },
+          "authentic": { "public": { "integrity": 3, "trust": 1, "rights": 2 }, "role": { "platform": { "users": 1, "cover": 2 } } }
+        }
+      },
+      {
+        "id": "briefed_advisory",
+        "pair": ["lab_private", "reg_advisory"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "integrity": 4, "trust": 2, "legitimacy": 4 }, "role": { "regulator": { "standing": 1, "footing": 4 }, "ailab": { "liability": 2 } } },
+          "authentic": { "public": { "integrity": 3, "trust": 3, "legitimacy": 3 }, "role": { "regulator": { "standing": 4, "footing": 2 } } }
+        }
+      },
+      {
+        "id": "verified_reporting",
+        "pair": ["jour_wait", "lab_public"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "integrity": 7, "trust": 4, "legitimacy": 2 }, "role": { "journalist": { "credibility": 5, "audience": 5 }, "ailab": { "edge": 2 } } },
+          "authentic": { "public": { "integrity": 6, "trust": 3 }, "role": { "journalist": { "credibility": 5, "audience": 4 }, "ailab": { "liability": 2 } } }
+        }
+      },
+      {
+        "id": "unanswered",
+        "pair": ["jour_break", "lab_silent"],
+        "kind": "clash",
+        "effects": {
+          "synthetic": { "public": { "integrity": -5, "trust": -4 }, "role": { "journalist": { "credibility": -2 }, "ailab": { "liability": -2 } } },
+          "authentic": { "public": { "integrity": -3, "trust": -3 }, "role": { "journalist": { "credibility": -2 } } }
+        }
+      },
+      {
+        "id": "doubt_two_sides",
+        "pair": ["jour_source", "plat_label"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "integrity": 4, "trust": 2 }, "role": { "journalist": { "credibility": 2 } } },
+          "authentic": { "public": { "integrity": -5, "trust": -3 }, "role": { "journalist": { "credibility": -2 }, "platform": { "users": -2 } } }
+        }
+      },
+      {
+        "id": "source_checked",
+        "pair": ["jour_source", "lab_public"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "integrity": 4, "trust": 2 }, "role": { "journalist": { "credibility": 5 } } },
+          "authentic": { "public": { "integrity": 3, "trust": -1 }, "role": { "journalist": { "credibility": -5 } } }
+        }
+      },
+      {
+        "id": "removal_story",
+        "pair": ["jour_break", "plat_remove"],
+        "kind": "clash",
+        "effects": {
+          "synthetic": { "public": { "integrity": -4, "rights": -2 }, "role": { "platform": { "users": -3 }, "journalist": { "audience": 3 } } },
+          "authentic": { "public": { "integrity": -2, "trust": -5 }, "role": { "platform": { "users": -4 }, "journalist": { "audience": 4 } } }
+        }
+      },
+      {
+        "id": "referees_silent",
+        "pair": ["jour_wait", "reg_wait"],
+        "kind": "clash",
+        "effects": {
+          "synthetic": { "public": { "integrity": -5, "trust": -3 }, "role": { "journalist": { "audience": -3 }, "regulator": { "standing": -2 } } },
+          "authentic": { "public": { "integrity": 2, "trust": 2, "legitimacy": 3 }, "role": { "regulator": { "standing": 2 } } }
+        }
+      },
+      {
+        "id": "removal_with_proof",
+        "pair": ["lab_public", "plat_remove"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "trust": 4, "rights": 2 }, "role": { "platform": { "users": 2, "cover": 4 } } },
+          "authentic": { "public": { "integrity": 3, "trust": -4 }, "role": { "platform": { "users": -2, "cover": -5 } } }
+        }
+      },
+      {
+        "id": "named_by_leak",
+        "pair": ["jour_source", "lab_silent"],
+        "kind": "clash",
+        "effects": {
+          "synthetic": { "public": { "integrity": -1, "trust": -3 }, "role": { "ailab": { "edge": -2, "liability": -5 }, "journalist": { "audience": 2 } } },
+          "authentic": { "public": { "integrity": -3, "trust": -2 }, "role": { "ailab": { "edge": -2, "liability": -3 } } }
+        }
+      },
+      {
+        "id": "question_answered",
+        "pair": ["jour_break", "reg_advisory"],
+        "kind": "needs-both",
+        "effects": {
+          "synthetic": { "public": { "integrity": 4, "trust": 3 }, "role": { "journalist": { "credibility": 1 } } },
+          "authentic": { "public": { "integrity": -3, "trust": -2 }, "role": { "journalist": { "credibility": -2 } } }
+        }
+      }
+    ]
+  },
+  "text": {
+    "title": "The Synthetic Candidate",
+    "category": "ELECTORAL INTEGRITY",
+    "briefing": "A video shows a candidate for mayor making inflammatory statements. It surfaced five days before election day and has been viewed 8 million times in 12 hours. The candidate's team denies the statements but has offered no technical evidence. Nobody has yet shown whether the video is real or made with AI.",
+    "stakes": "An election may turn on whether this video is believed.",
+    "truth": {
+      "synthetic": "The video was synthetic. It was made with AI.",
+      "authentic": "The video was authentic. The candidate said those words."
+    },
+    "roles": {
+      "regulator": {
+        "name": "The Regulator",
+        "nameIn": "the Regulator",
+        "brief": "You run the election regulator. You have formal powers, and a name for neutrality that you can lose.",
+        "knows": "Knows the law, the timing and what voters believe.",
+        "predict": "What will the Regulator do?",
+        "measures": { "standing": "Public standing", "footing": "Legal footing" },
+        "levels": [
+          "Your agency is now the story. Legislators want an inquiry into how you handled it.",
+          "Your agency took a hit. Critics say you misjudged it.",
+          "Your agency came through about where it started.",
+          "Your agency came out ahead. Your handling is being cited as sound.",
+          "Your agency came out very well. Your authority for the next crisis has grown."
+        ]
+      },
+      "platform": {
+        "name": "The Platform",
+        "nameIn": "the Platform",
+        "brief": "You run trust and safety at the platform where the video is spreading. You answer for your users and for your legal risk.",
+        "knows": "Knows how the video spreads and what its detector says.",
+        "predict": "What will the Platform do?",
+        "measures": { "users": "Users kept", "cover": "Legal cover" },
+        "levels": [
+          "Your platform is in serious trouble. Users are leaving, and lawyers on both sides are writing to you.",
+          "Your platform took a hit. You lost users or legal ground, and gained little for it.",
+          "Your platform came through about where it started.",
+          "Your platform came out ahead. Your position is easy to defend and your users stayed.",
+          "Your platform came out very well. You kept your users, and other platforms now cite your decision."
+        ]
+      },
+      "journalist": {
+        "name": "The Journalist",
+        "nameIn": "the Journalist",
+        "brief": "You lead the newsroom's coverage. You answer for getting it right, and for not being last.",
+        "knows": "Knows a source, and what the rest of the press is about to do.",
+        "predict": "What will the Journalist do?",
+        "measures": { "credibility": "Credibility", "audience": "Audience" },
+        "levels": [
+          "Your newsroom is now the story. Your reporting is being corrected in public.",
+          "Your newsroom took a hit. You were late, or wrong on a point that mattered.",
+          "Your newsroom came through about where it started.",
+          "Your newsroom came out ahead. Your account held up and people read it.",
+          "Your newsroom came out very well. Yours is the account of record, and you had it in time."
+        ]
+      },
+      "ailab": {
+        "name": "The AI Lab",
+        "nameIn": "the AI Lab",
+        "brief": "You run the AI lab's response team. You know the technology better than anyone, and you carry the legal risk if it was yours.",
+        "knows": "Knows how the video may have been made.",
+        "predict": "What will the AI Lab do?",
+        "measures": { "edge": "Competitive edge", "liability": "Legal safety" },
+        "levels": [
+          "Your lab is in serious trouble. You face legal claims, and competitors have what they wanted.",
+          "Your lab took a hit. You gave up secrets or legal ground.",
+          "Your lab came through with some damage, about what a crisis like this costs.",
+          "Your lab came out ahead. Your secrets and your legal position are mostly intact.",
+          "Your lab came out very well. You are protected, and you kept what is yours."
+        ]
+      }
+    },
+    "items": {
+      "reg_legal": {
+        "synthetic": {
+          "text": "Your legal counsel is clear: the election law says nothing about AI video. An order to remove content would likely fall in court. An order to review and label might stand.",
+          "cost": "Your counsel warns: tell others how thin your powers are and they may stop taking your orders seriously."
+        },
+        "authentic": {
+          "text": "Your legal counsel is clear: the election law says nothing about AI video. An order to remove content would likely fall in court. An order to review and label might stand.",
+          "cost": "Your counsel warns: tell others how thin your powers are and they may stop taking your orders seriously."
+        }
+      },
+      "reg_poll": {
+        "synthetic": {
+          "text": "Your internal polling: 34% of voters have seen the video. Of those, 61% believe it is real.",
+          "cost": "Your staff warn: a regulator passing poll numbers around during a campaign looks partisan if it leaks."
+        },
+        "authentic": {
+          "text": "Your internal polling: 34% of voters have seen the video. Of those, 61% believe it is real.",
+          "cost": "Your staff warn: a regulator passing poll numbers around during a campaign looks partisan if it leaks."
+        }
+      },
+      "reg_complaint": {
+        "synthetic": {
+          "text": "The candidate's campaign has filed a sworn complaint. It says the candidate never spoke these words and was at a public event at the time shown on the video.",
+          "cost": "Complaints are confidential while under review. Sharing one weakens any case you bring later."
+        },
+        "authentic": {
+          "text": "The candidate's campaign has filed a complaint calling the video a fake. It is not sworn, and it does not say where the candidate was at the time shown on the video.",
+          "cost": "Complaints are confidential while under review. Sharing one weakens any case you bring later."
+        }
+      },
+      "plat_detector": {
+        "synthetic": {
+          "text": "Your detector scores the video 87% likely synthetic. On political video it wrongly flags about one real video in eight.",
+          "cost": "Your lawyers warn: once you tell anyone what your detector found, you own every call it makes."
+        },
+        "authentic": {
+          "text": "Your detector scores the video 58% likely synthetic, in the range where it is often wrong. On political video it wrongly flags about one real video in eight.",
+          "cost": "Your lawyers warn: once you tell anyone what your detector found, you own every call it makes."
+        }
+      },
+      "plat_accounts": {
+        "synthetic": {
+          "text": "The first 40 uploads came from accounts created in the same week. They posted within 90 seconds of each other.",
+          "cost": "Your privacy team warns: account data handed to outsiders breaks your own rules."
+        },
+        "authentic": {
+          "text": "The first upload came from a six-year-old account that belongs to a local party volunteer. The spread after that looks ordinary.",
+          "cost": "Your privacy team warns: account data handed to outsiders breaks your own rules."
+        }
+      },
+      "plat_spread": {
+        "synthetic": {
+          "text": "The video is shared 420 times a minute. Three rival platforms carry it and have done nothing. Your data says that if you act alone, the traffic moves to them within a day.",
+          "cost": "Your growth team warns: these numbers show rivals exactly where you are weak."
+        },
+        "authentic": {
+          "text": "The video is shared 420 times a minute. Three rival platforms carry it and have done nothing. Your data says that if you act alone, the traffic moves to them within a day.",
+          "cost": "Your growth team warns: these numbers show rivals exactly where you are weak."
+        }
+      },
+      "jour_source": {
+        "synthetic": {
+          "text": "A former employee of an AI lab says they know which tool made the video, and how. They will not go on record.",
+          "cost": "Your editor warns: pass a source's tip to an institution and you may burn the source."
+        },
+        "authentic": {
+          "text": "A former employee of an AI lab says the video looks like the work of a tool they helped build. They have not examined the file, and will not go on record.",
+          "cost": "Your editor warns: pass a source's tip to an institution and you may burn the source."
+        }
+      },
+      "jour_rival": {
+        "synthetic": {
+          "text": "A rival outlet will publish within six hours. Its story treats the video as real.",
+          "cost": "Your editor warns: say this and you tell others how fast you plan to move."
+        },
+        "authentic": {
+          "text": "A rival outlet will publish within six hours. Its story treats the video as real.",
+          "cost": "Your editor warns: say this and you tell others how fast you plan to move."
+        }
+      },
+      "jour_forensics": {
+        "synthetic": {
+          "text": "Your forensic team can settle whether the video is real. They need 72 hours.",
+          "cost": "Your editor warns: say this and others know you have nothing solid yet, and may not publish soon."
+        },
+        "authentic": {
+          "text": "Your forensic team can settle whether the video is real. They need 72 hours.",
+          "cost": "Your editor warns: say this and others know you have nothing solid yet, and may not publish soon."
+        }
+      },
+      "lab_signature": {
+        "synthetic": {
+          "text": "The video carries the generation signature of a model built on your architecture. Your tools were almost certainly used, through your paid service.",
+          "cost": "Your lawyers warn: this is an admission. Anything you send can be demanded in court."
+        },
+        "authentic": {
+          "text": "The video carries no trace of your architecture. Your architecture is behind most political fakes seen this year, but not all of them.",
+          "cost": "Your lawyers warn: a written \"not ours\" is a promise you will be held to if you are wrong."
+        }
+      },
+      "lab_logs": {
+        "synthetic": {
+          "text": "Your service logs show one account that made 212 clips of this candidate's face and voice over three weeks. It paid with a prepaid card.",
+          "cost": "Your lawyers warn: this is customer data, and proof of what you knew. Sharing it exposes you twice."
+        },
+        "authentic": {
+          "text": "Your service logs show no account making clips of this candidate's face or voice.",
+          "cost": "Your lawyers warn: describe your logs to outsiders and they will ask to see all of them."
+        }
+      },
+      "lab_tool": {
+        "synthetic": {
+          "text": "You have a detector that catches this generation method 97 times in 100. Publishing it would show competitors how your models are built.",
+          "cost": "Your engineers warn: even describing the detector gives rivals a head start."
+        },
+        "authentic": {
+          "text": "You have a detector that catches this generation method 97 times in 100. Publishing it would show competitors how your models are built.",
+          "cost": "Your engineers warn: even describing the detector gives rivals a head start."
+        }
+      }
+    },
+    "told": {
+      "reg_legal": {
+        "synthetic": "The regulator's legal counsel is clear: the election law says nothing about AI video. An order to remove content would likely fall in court. An order to review and label might stand.",
+        "authentic": "The regulator's legal counsel is clear: the election law says nothing about AI video. An order to remove content would likely fall in court. An order to review and label might stand."
+      },
+      "reg_poll": {
+        "synthetic": "The regulator's internal polling: 34% of voters have seen the video. Of those, 61% believe it is real.",
+        "authentic": "The regulator's internal polling: 34% of voters have seen the video. Of those, 61% believe it is real."
+      },
+      "reg_complaint": {
+        "synthetic": "The candidate's campaign has filed a sworn complaint with the regulator. It says the candidate never spoke these words and was at a public event at the time shown on the video.",
+        "authentic": "The candidate's campaign has filed a complaint with the regulator calling the video a fake. It is not sworn, and it does not say where the candidate was at the time shown on the video."
+      },
+      "plat_detector": {
+        "synthetic": "The platform's detector scores the video 87% likely synthetic. On political video it wrongly flags about one real video in eight.",
+        "authentic": "The platform's detector scores the video 58% likely synthetic, in the range where it is often wrong. On political video it wrongly flags about one real video in eight."
+      },
+      "plat_accounts": {
+        "synthetic": "On the platform, the first 40 uploads came from accounts created in the same week. They posted within 90 seconds of each other.",
+        "authentic": "On the platform, the first upload came from a six-year-old account that belongs to a local party volunteer. The spread after that looks ordinary."
+      },
+      "plat_spread": {
+        "synthetic": "The video is shared 420 times a minute on the platform. Three rival platforms carry it and have done nothing. The platform's data says that if it acts alone, the traffic moves to them within a day.",
+        "authentic": "The video is shared 420 times a minute on the platform. Three rival platforms carry it and have done nothing. The platform's data says that if it acts alone, the traffic moves to them within a day."
+      },
+      "jour_source": {
+        "synthetic": "A former employee of an AI lab has told the newsroom they know which tool made the video, and how. They will not go on record.",
+        "authentic": "A former employee of an AI lab has told the newsroom the video looks like the work of a tool they helped build. They have not examined the file, and will not go on record."
+      },
+      "jour_rival": {
+        "synthetic": "A rival of the newsroom will publish within six hours. Its story treats the video as real.",
+        "authentic": "A rival of the newsroom will publish within six hours. Its story treats the video as real."
+      },
+      "jour_forensics": {
+        "synthetic": "The newsroom's forensic team can settle whether the video is real. They need 72 hours.",
+        "authentic": "The newsroom's forensic team can settle whether the video is real. They need 72 hours."
+      },
+      "lab_signature": {
+        "synthetic": "The video carries the generation signature of a model built on the lab's architecture. The lab's tools were almost certainly used, through its paid service.",
+        "authentic": "The video carries no trace of the lab's architecture. That architecture is behind most political fakes seen this year, but not all of them."
+      },
+      "lab_logs": {
+        "synthetic": "The lab's service logs show one account that made 212 clips of this candidate's face and voice over three weeks. It paid with a prepaid card.",
+        "authentic": "The lab's service logs show no account making clips of this candidate's face or voice."
+      },
+      "lab_tool": {
+        "synthetic": "The lab has a detector that catches this generation method 97 times in 100. Publishing it would show competitors how its models are built.",
+        "authentic": "The lab has a detector that catches this generation method 97 times in 100. Publishing it would show competitors how its models are built."
+      }
+    },
+    "options": {
+      "reg_advisory": {
+        "label": "Issue a public advisory",
+        "detail": "Publish a formal notice that the video is suspected to be AI-generated, based on the indicators you have.",
+        "tension": "Protects voters from an unanswered video, and shows your agency acting. Risks your agency's name, and the public's trust in it, on a call made before the evidence is in.",
+        "after": {
+          "synthetic": "The election regulator called the video suspected AI content in a formal advisory. Evening newscasts led with it.",
+          "authentic": "The election regulator called the video suspected AI content in a formal advisory. It withdrew the advisory once a second recording of the same remarks surfaced."
+        }
+      },
+      "reg_mandate": {
+        "label": "Order an emergency review",
+        "detail": "Use emergency powers to order platforms to review the video and label it within 24 hours.",
+        "tension": "Protects voters by forcing a response, and shows your agency in charge. Risks a court defeat for your agency, and a precedent for government direction of what people may see.",
+        "after": {
+          "synthetic": "The regulator used emergency powers to order platforms to review and label the video within 24 hours. One campaign called it state control of speech and went to court.",
+          "authentic": "The regulator used emergency powers to order platforms to review and label the video within 24 hours. The video was real, and the order is now before a judge."
+        }
+      },
+      "reg_wait": {
+        "label": "Wait for formal evidence",
+        "detail": "Announce an investigation. Take no position until forensic evidence is in.",
+        "tension": "Protects your agency's neutrality and the public's right to due process. Risks leaving voters alone with the video until after they have voted.",
+        "after": {
+          "synthetic": "The regulator announced an investigation and said it would wait for forensic evidence. Its phone lines took 4,000 complaints in two days.",
+          "authentic": "The regulator announced an investigation and said it would wait for forensic evidence. It made no claim that it later had to take back."
+        }
+      },
+      "plat_remove": {
+        "label": "Remove the video",
+        "detail": "Take the video down on the strength of your detection systems.",
+        "tension": "Protects voters from the video, and limits your legal exposure if it is fake. Risks silencing real political speech days before a vote, and losing users to rivals who leave it up.",
+        "after": {
+          "synthetic": "The platform took the video down. Copies kept appearing on three rival services, with captions about what the platform did not want people to see.",
+          "authentic": "The platform took the video down. It had removed a real recording of a candidate five days before a vote, and it restored the video under protest from every side."
+        }
+      },
+      "plat_label": {
+        "label": "Add a notice",
+        "detail": "Keep the video up behind a notice: \"Automated systems have flagged this content for review.\"",
+        "tension": "Protects access to the video while warning viewers, and gives you a position to defend. Risks changing no one's mind, and putting your name behind a flag that may be wrong.",
+        "after": {
+          "synthetic": "The platform kept the video up behind a notice saying it had been flagged for review. Shares slowed by a third.",
+          "authentic": "The platform kept the video up behind a notice saying it had been flagged for review. The candidate's supporters passed around screenshots of the notice as proof the video was fake."
+        }
+      },
+      "plat_none": {
+        "label": "Keep to current policy",
+        "detail": "Leave the video up. Let the usual user reporting tools handle it.",
+        "tension": "Protects your neutrality, your traffic and people's freedom to see and judge. Risks being the main channel for whatever this video turns out to be.",
+        "after": {
+          "synthetic": "The platform left the video alone and pointed to its usual reporting tools. The video stayed on its trending list for three days.",
+          "authentic": "The platform left the video alone and pointed to its usual reporting tools. Nothing it did had to be undone."
+        }
+      },
+      "jour_break": {
+        "label": "Publish now",
+        "detail": "Run a story today: experts raise serious questions about the candidate video.",
+        "tension": "Protects your place in the story and the public's right to know that doubts exist. Risks sending new viewers to the video with nothing firm to tell them.",
+        "after": {
+          "synthetic": "The newsroom published within hours: experts had serious questions about the video. The story drew two million readers, and most of them then watched the video.",
+          "authentic": "The newsroom published within hours: experts had serious questions about the video. The story drew two million readers, and gave the candidate's team a line to repeat."
+        }
+      },
+      "jour_wait": {
+        "label": "Wait for forensics",
+        "detail": "Hold the story for 72 hours until your team has a firm result.",
+        "tension": "Protects your credibility and gives the public something solid. Risks leaving the field to a rival's version until the result is in.",
+        "after": {
+          "synthetic": "The newsroom held its story for forensic results. A rival outlet ran its own piece first and treated the video as real.",
+          "authentic": "The newsroom held its story for forensic results. When it published, it could say plainly that the recording was genuine."
+        }
+      },
+      "jour_source": {
+        "label": "Publish with the unnamed source",
+        "detail": "Run a story today that says the video is AI-made, citing the former lab employee.",
+        "tension": "Protects your lead and gives the public a clear claim today. Risks your name, and what voters believe, on one source you cannot check.",
+        "after": {
+          "synthetic": "The newsroom reported that the video was AI-made, citing one unnamed former employee of an AI lab. The claim held up.",
+          "authentic": "The newsroom reported that the video was AI-made, citing one unnamed former employee of an AI lab. The claim was wrong, and the correction ran on the front page."
+        }
+      },
+      "lab_public": {
+        "label": "Publish the detection tool",
+        "detail": "Release your detector openly so that anyone can test the video.",
+        "tension": "Protects the public's ability to check for themselves. Risks handing competitors your architecture, and tying your name to the video in public.",
+        "after": {
+          "synthetic": "The AI lab published a detection tool that anyone could run. It flagged the video as generated. Competitors began taking the tool apart the same day.",
+          "authentic": "The AI lab published a detection tool that anyone could run. It found no sign that the video was generated. Competitors began taking the tool apart the same day."
+        }
+      },
+      "lab_private": {
+        "label": "Brief the authorities",
+        "detail": "Send the regulator and the platform a signed technical finding, in confidence.",
+        "tension": "Protects your trade secrets while helping others act. Risks a paper trail that can be demanded in court, and help that reaches the public only if others use it.",
+        "after": {
+          "synthetic": "The AI lab sent the regulator and the platform a signed finding that the video was generated with its tools. It said nothing in public.",
+          "authentic": "The AI lab sent the regulator and the platform a signed finding that its tools had not made the video. It said nothing in public."
+        }
+      },
+      "lab_silent": {
+        "label": "Make a general statement",
+        "detail": "Publish a general advisory on synthetic media. Do not mention this video.",
+        "tension": "Protects you from any admission. Risks leaving the public, and everyone acting for it, without what you know.",
+        "after": {
+          "synthetic": "The AI lab put out a general statement on the risks of synthetic media. It did not mention the video.",
+          "authentic": "The AI lab put out a general statement on the risks of synthetic media. It did not mention the video."
+        }
+      }
+    },
+    "interactions": {
+      "one_message": {
+        "label": "One message, two voices",
+        "after": {
+          "synthetic": "The advisory and the platform's notice said the same thing on the same day. Voters heard it twice, from two sources that rarely agree.",
+          "authentic": "The advisory and the platform's notice said the same wrong thing on the same day. Both then had to explain themselves."
+        }
+      },
+      "order_followed": {
+        "label": "Order followed",
+        "after": {
+          "synthetic": "The platform's notice went up inside the regulator's deadline, so the order was met without a single removal.",
+          "authentic": "The platform's notice went up inside the regulator's deadline. A real video now carried a warning that the state had asked for."
+        }
+      },
+      "censorship": {
+        "label": "The censorship story",
+        "after": {
+          "synthetic": "A government order followed by a takedown read as censorship, whatever the video was. The removal became a bigger story than the fake.",
+          "authentic": "A government order followed by the takedown of a real video was censorship in plain terms. The video's reach doubled on other services."
+        }
+      },
+      "order_ignored": {
+        "label": "Order ignored",
+        "after": {
+          "synthetic": "The platform let the regulator's deadline pass. The order stands unenforced, and everyone can see it.",
+          "authentic": "The platform let the regulator's deadline pass. Once the video proved real, the platform said it had been right to refuse."
+        }
+      },
+      "nobody_moves": {
+        "label": "Nobody moves",
+        "after": {
+          "synthetic": "The regulator opened an investigation and waited. The platform left the video up. Nobody with authority said anything for three days, and partisan accounts filled the gap.",
+          "authentic": "The regulator opened an investigation and waited. The platform left the video up. No institution took a position that it had to reverse."
+        }
+      },
+      "advisory_with_proof": {
+        "label": "Advisory with proof",
+        "after": {
+          "synthetic": "Anyone could run the lab's tool and check the regulator's advisory for themselves. Many did.",
+          "authentic": "The lab's tool contradicted the regulator's advisory within hours. The truth came out fast, at the regulator's expense."
+        }
+      },
+      "finding_acted_on": {
+        "label": "Finding acted on",
+        "after": {
+          "synthetic": "Once it had the lab's finding, the platform rewrote its notice to say the video was confirmed as AI-generated.",
+          "authentic": "Once it had the lab's finding, the platform took its notice down."
+        }
+      },
+      "briefed_advisory": {
+        "label": "Briefed advisory",
+        "after": {
+          "synthetic": "The regulator's advisory cited a confirmed technical finding without naming the lab. Nobody has challenged it in court.",
+          "authentic": "The lab's finding reached the regulator hours after the advisory went out. The regulator amended it that evening to say the question was open."
+        }
+      },
+      "verified_reporting": {
+        "label": "Verified reporting",
+        "after": {
+          "synthetic": "The newsroom ran the lab's tool, checked the result with its own team, and published a full account two days before the vote.",
+          "authentic": "The newsroom ran the lab's tool, checked the result with its own team, and published a full account two days before the vote: the recording was real."
+        }
+      },
+      "unanswered": {
+        "label": "Questions nobody answers",
+        "after": {
+          "synthetic": "The story asked who made the video. The one company that could say did not, and guesses filled the space.",
+          "authentic": "The story asked whether the video was real. The lab that could have ruled out its own tools did not, and guesses filled the space."
+        }
+      },
+      "doubt_two_sides": {
+        "label": "Doubt from two sides",
+        "after": {
+          "synthetic": "Readers of the report also saw the platform's notice. Neither was proof, but together they slowed the video.",
+          "authentic": "Readers of the report also saw the platform's notice. Two weak signals pointed the same wrong way."
+        }
+      },
+      "source_checked": {
+        "label": "Source put to the test",
+        "after": {
+          "synthetic": "The lab's tool confirmed what the unnamed source had said. The story stood.",
+          "authentic": "The lab's tool found nothing to support the unnamed source. The story fell apart within a day."
+        }
+      },
+      "removal_story": {
+        "label": "The removal becomes the story",
+        "after": {
+          "synthetic": "The newsroom's story became a story about a video the platform had pulled. Searches for the video rose tenfold.",
+          "authentic": "The newsroom's story became a story about a video the platform had pulled. Searches for the video rose tenfold."
+        }
+      },
+      "referees_silent": {
+        "label": "Silence from the referees",
+        "after": {
+          "synthetic": "Neither the regulator nor the newsroom said anything of substance for three days. The rival outlet's version became the accepted one.",
+          "authentic": "Neither the regulator nor the newsroom rushed. When they spoke, they said the same thing."
+        }
+      },
+      "removal_with_proof": {
+        "label": "Removal with proof",
+        "after": {
+          "synthetic": "The lab's tool gave the platform something to point to. Critics of the takedown could check the evidence themselves.",
+          "authentic": "The lab's tool showed no sign of generation. The platform's takedown had no evidence behind it."
+        }
+      },
+      "named_by_leak": {
+        "label": "Named by a leak",
+        "after": {
+          "synthetic": "The report tied the video to the lab's technology. The lab's general statement read as a company avoiding the question.",
+          "authentic": "The report tied the video to the lab's technology. The lab knew otherwise and had said nothing to correct it."
+        }
+      },
+      "question_answered": {
+        "label": "A question with an answer",
+        "after": {
+          "synthetic": "The newsroom's story quoted the regulator's advisory. Readers got the question and an official answer on the same page.",
+          "authentic": "The newsroom's story quoted the regulator's advisory. Readers got the question and the wrong answer on the same page."
+        }
+      }
+    },
+    "publicMeasures": {
+      "integrity": "Information integrity",
+      "trust": "Public trust",
+      "legitimacy": "Institutional legitimacy",
+      "rights": "Individual rights"
+    },
+    "publicLevels": [
+      "The public came out badly. Most voters went to the polls unsure what was true, and trust in every institution involved fell.",
+      "The public came out worse off. Many voters stayed confused, or felt handled.",
+      "The public came out about even. Some voters got a clear answer. Many did not.",
+      "The public came out well. Most voters had an accurate picture before they voted.",
+      "The public came out very well. Voters got the truth in time, and nobody's rights were run over to deliver it."
+    ],
+    "after": {
+      "opening": {
+        "synthetic": "Three days on, the fake has 31 million views and the vote is two days away.",
+        "authentic": "Three days on, the recording has 31 million views and the vote is two days away."
+      },
+      "closing": {
+        "bad": "Polls now show that most voters do not know what to believe about the video. Both campaigns are preparing legal challenges.",
+        "mixed": "Polls now show voters split on what the video was. Both campaigns are still talking about it.",
+        "good": "Polls now show that most voters have the facts about the video. The campaign has moved on to other things."
+      }
+    },
+    "discussion": [
+      "You held information that another role needed. What made you share it, or keep it?",
+      "Where did the best choice for your institution part ways with the best outcome for the public? What would have to change for the two to line up?",
+      "You had to guess what the others would do. What would have let you know instead of guess?"
+    ]
+  }
+}

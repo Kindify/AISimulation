@@ -1,0 +1,100 @@
+{
+  "entry": {
+    "tag": "SOLO",
+    "title": "The AI Governance Game: new version (preview)",
+    "desc": "Take one seat in a crisis. The computer plays the other three. Decide what to share, guess what the others will do, then see what happened and why.",
+    "time": "About 10 minutes"
+  },
+  "common": {
+    "continue": "Continue",
+    "back": "Back",
+    "you": "You",
+    "step": "Step {n} of {total}"
+  },
+  "pick": {
+    "heading": "Pick a role",
+    "intro": "You take one seat. The computer plays the other three. Each seat knows something the others do not.",
+    "choose": "Play this role",
+    "surprise": "Surprise me"
+  },
+  "briefing": {
+    "heading": "Public briefing",
+    "everyone": "Everyone sees this.",
+    "stakes": "What is at stake",
+    "next": "See what only you know"
+  },
+  "intel": {
+    "heading": "Your private intelligence",
+    "only": "Only you see this.",
+    "others": "What the others hold",
+    "locked": "Locked",
+    "next": "Decide what to share"
+  },
+  "share": {
+    "heading": "Share or stay quiet",
+    "intro": "You may share one item with one other role, or share nothing. The other three are deciding the same thing right now.",
+    "cost": "What sharing it costs you",
+    "with": "Share with",
+    "none": "Share nothing",
+    "confirm": "Confirm",
+    "youShared": "You shared this with {role}:",
+    "youQuiet": "You shared nothing.",
+    "received": "Shared with you",
+    "from": "From {role}:",
+    "nothing": "Nobody shared anything with you.",
+    "next": "Predict the others"
+  },
+  "predict": {
+    "heading": "Predict",
+    "intro": "Before you choose, say what each of the others will do. One tap each.",
+    "skip": "Skip this step",
+    "next": "Make your choice"
+  },
+  "commit": {
+    "heading": "Commit",
+    "intro": "Choose your option. The others are choosing now, and nobody sees a choice until all four are in.",
+    "confirm": "Commit to this choice"
+  },
+  "reveal": {
+    "heading": "The reveal",
+    "knew": "What each role knew",
+    "sharedWith": "Shared with {role}",
+    "kept": "Kept to itself",
+    "chose": "What each role chose",
+    "predicted": "You predicted: {option}",
+    "right": "Right",
+    "wrong": "Wrong",
+    "noPrediction": "No prediction",
+    "score": "You read {n} of {total} right.",
+    "truth": "The truth",
+    "after": "72 hours later",
+    "results": "Two results",
+    "yours": "Your institution",
+    "public": "The public",
+    "ifNobody": "If nobody had shared",
+    "ifNobodyChoice": "{role} would have chosen \"{a}\" instead of \"{b}\".",
+    "ifNobodySame": "Every choice would have been the same.",
+    "ifNobodyPublic": "Then, for the public:",
+    "next": "Open the next part",
+    "numbers": "Show the numbers",
+    "talk": "Talk about it"
+  },
+  "numbers": {
+    "heading": "The numbers",
+    "intro": "Each choice and each combination adds to or takes from these measures. Above zero is better.",
+    "yours": "Your institution",
+    "public": "The public",
+    "total": "Total",
+    "combined": "Combinations that came into play",
+    "sharing": "Sharing",
+    "shareCost": "{role}: cost of sharing, {n}",
+    "belief": "Chance the video was synthetic, as each role saw it",
+    "beliefRow": "{role}: {before}% before sharing, {after}% after",
+    "withoutSharing": "Public total if nobody had shared: {n}"
+  },
+  "talk": {
+    "heading": "Talk about it",
+    "again": "Play again as another role",
+    "back": "Back to home"
+  }
+}

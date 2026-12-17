@@ -1,0 +1,504 @@
+{
+  "title": "Le candidat synthétique",
+  "category": "INTÉGRITÉ ÉLECTORALE",
+  "briefing": "Une vidéo montre un candidat à la mairie tenant des propos incendiaires. Elle est apparue cinq jours avant le scrutin et a été vue 8 millions de fois en 12 heures. L'équipe du candidat nie ces propos, mais n'a fourni aucune preuve technique. Personne n'a encore établi si la vidéo est réelle ou fabriquée par l'IA.",
+  "stakes": "Une élection pourrait se jouer sur la foi accordée à cette vidéo.",
+  "truth": {
+    "synthetic": "La vidéo était synthétique. Elle a été fabriquée par l'IA.",
+    "authentic": "La vidéo était authentique. Le candidat a bien tenu ces propos."
+  },
+  "roles": {
+    "regulator": {
+      "name": "Le Régulateur",
+      "nameIn": "le Régulateur",
+      "brief": "Vous dirigez l'organisme de réglementation électorale. Vous avez des pouvoirs officiels, et une réputation de neutralité que vous pouvez perdre.",
+      "knows": "Connaît la loi, les délais et ce que croient les électeurs.",
+      "predict": "Que fera le Régulateur ?",
+      "measures": { "standing": "Crédibilité publique", "footing": "Assise juridique" },
+      "levels": [
+        "Votre organisme est devenu la nouvelle. Des élus réclament une enquête sur votre gestion du dossier.",
+        "Votre organisme a encaissé un coup. Vos critiques disent que vous avez mal jugé la situation.",
+        "Votre organisme s'en sort à peu près comme il a commencé.",
+        "Votre organisme s'en sort mieux qu'avant. On cite votre gestion en exemple.",
+        "Votre organisme s'en sort très bien. Votre autorité sera plus grande à la prochaine crise."
+      ]
+    },
+    "platform": {
+      "name": "La Plateforme",
+      "nameIn": "la Plateforme",
+      "brief": "Vous dirigez l'équipe confiance et sécurité de la plateforme où la vidéo se propage. Vous répondez de vos utilisateurs et de votre risque juridique.",
+      "knows": "Sait comment la vidéo se propage et ce qu'en dit son détecteur.",
+      "predict": "Que fera la Plateforme ?",
+      "measures": { "users": "Utilisateurs conservés", "cover": "Protection juridique" },
+      "levels": [
+        "Votre plateforme est en sérieuse difficulté. Les utilisateurs partent, et les avocats des deux camps vous écrivent.",
+        "Votre plateforme a encaissé un coup. Vous avez perdu des utilisateurs ou du terrain juridique, sans grand gain.",
+        "Votre plateforme s'en sort à peu près comme elle a commencé.",
+        "Votre plateforme s'en sort mieux qu'avant. Votre position se défend bien et vos utilisateurs sont restés.",
+        "Votre plateforme s'en sort très bien. Vous avez gardé vos utilisateurs, et d'autres plateformes citent maintenant votre décision."
+      ]
+    },
+    "journalist": {
+      "name": "Le Journaliste",
+      "nameIn": "le Journaliste",
+      "brief": "Vous dirigez la couverture de la salle de rédaction. Vous répondez de l'exactitude, et de ne pas arriver en dernier.",
+      "knows": "Connaît une source, et ce que le reste de la presse s'apprête à faire.",
+      "predict": "Que fera le Journaliste ?",
+      "measures": { "credibility": "Crédibilité", "audience": "Auditoire" },
+      "levels": [
+        "Votre salle de rédaction est devenue la nouvelle. Votre reportage est corrigé sur la place publique.",
+        "Votre salle de rédaction a encaissé un coup. Vous avez publié trop tard, ou vous avez fait erreur sur un point qui comptait.",
+        "Votre salle de rédaction s'en sort à peu près comme elle a commencé.",
+        "Votre salle de rédaction s'en sort mieux qu'avant. Votre récit a tenu la route et il a été lu.",
+        "Votre salle de rédaction s'en sort très bien. Votre récit fait référence, et vous l'aviez à temps."
+      ]
+    },
+    "ailab": {
+      "name": "Le Laboratoire d'IA",
+      "nameIn": "le Laboratoire d'IA",
+      "brief": "Vous dirigez l'équipe d'intervention du laboratoire d'IA. Vous connaissez la technologie mieux que quiconque, et vous portez le risque juridique si elle est en cause.",
+      "knows": "Sait comment la vidéo a pu être fabriquée.",
+      "predict": "Que fera le Laboratoire d'IA ?",
+      "measures": { "edge": "Avantage concurrentiel", "liability": "Sécurité juridique" },
+      "levels": [
+        "Votre laboratoire est en sérieuse difficulté. Vous faites face à des poursuites, et vos concurrents ont obtenu ce qu'ils voulaient.",
+        "Votre laboratoire a encaissé un coup. Vous avez cédé des secrets ou du terrain juridique.",
+        "Votre laboratoire s'en sort avec quelques dégâts, à peu près ce que coûte une crise comme celle-ci.",
+        "Votre laboratoire s'en sort mieux que prévu. Vos secrets et votre position juridique sont presque intacts.",
+        "Votre laboratoire s'en sort très bien. Il est protégé, et vous avez gardé ce qui vous appartient."
+      ]
+    }
+  },
+  "items": {
+    "reg_legal": {
+      "synthetic": {
+        "text": "Vos conseillers juridiques sont clairs : la loi électorale ne dit rien des vidéos générées par l'IA. Une ordonnance de retrait tomberait probablement devant les tribunaux. Une ordonnance d'examen et d'étiquetage pourrait tenir.",
+        "cost": "Vos conseillers vous préviennent : si vous dites aux autres à quel point vos pouvoirs sont minces, ils pourraient cesser de prendre vos ordonnances au sérieux."
+      },
+      "authentic": {
+        "text": "Vos conseillers juridiques sont clairs : la loi électorale ne dit rien des vidéos générées par l'IA. Une ordonnance de retrait tomberait probablement devant les tribunaux. Une ordonnance d'examen et d'étiquetage pourrait tenir.",
+        "cost": "Vos conseillers vous préviennent : si vous dites aux autres à quel point vos pouvoirs sont minces, ils pourraient cesser de prendre vos ordonnances au sérieux."
+      }
+    },
+    "reg_poll": {
+      "synthetic": {
+        "text": "Votre sondage interne : 34 % des électeurs ont vu la vidéo. Parmi eux, 61 % la croient réelle.",
+        "cost": "Votre personnel vous prévient : un régulateur qui fait circuler des chiffres de sondage en pleine campagne paraît partisan si cela s'ébruite."
+      },
+      "authentic": {
+        "text": "Votre sondage interne : 34 % des électeurs ont vu la vidéo. Parmi eux, 61 % la croient réelle.",
+        "cost": "Votre personnel vous prévient : un régulateur qui fait circuler des chiffres de sondage en pleine campagne paraît partisan si cela s'ébruite."
+      }
+    },
+    "reg_complaint": {
+      "synthetic": {
+        "text": "L'équipe du candidat a déposé une plainte sous serment. Elle affirme que le candidat n'a jamais tenu ces propos et qu'il participait à un événement public à l'heure indiquée sur la vidéo.",
+        "cost": "Les plaintes sont confidentielles pendant leur examen. En partager une affaiblit tout recours que vous intenteriez plus tard."
+      },
+      "authentic": {
+        "text": "L'équipe du candidat a déposé une plainte qualifiant la vidéo de fausse. La plainte n'est pas faite sous serment et ne dit pas où se trouvait le candidat à l'heure indiquée sur la vidéo.",
+        "cost": "Les plaintes sont confidentielles pendant leur examen. En partager une affaiblit tout recours que vous intenteriez plus tard."
+      }
+    },
+    "plat_detector": {
+      "synthetic": {
+        "text": "Votre détecteur estime à 87 % la probabilité que la vidéo soit synthétique. Pour les vidéos politiques, il signale à tort environ une vraie vidéo sur huit.",
+        "cost": "Vos avocats vous préviennent : dès que vous dites à quelqu'un ce que votre détecteur a trouvé, vous répondez de chacun de ses verdicts."
+      },
+      "authentic": {
+        "text": "Votre détecteur estime à 58 % la probabilité que la vidéo soit synthétique, dans la zone où il se trompe souvent. Pour les vidéos politiques, il signale à tort environ une vraie vidéo sur huit.",
+        "cost": "Vos avocats vous préviennent : dès que vous dites à quelqu'un ce que votre détecteur a trouvé, vous répondez de chacun de ses verdicts."
+      }
+    },
+    "plat_accounts": {
+      "synthetic": {
+        "text": "Les 40 premiers téléversements proviennent de comptes créés la même semaine. Ils ont publié à moins de 90 secondes d'intervalle.",
+        "cost": "Votre équipe de protection de la vie privée vous prévient : remettre des données de comptes à des tiers enfreint vos propres règles."
+      },
+      "authentic": {
+        "text": "Le premier téléversement provient d'un compte vieux de six ans, celui d'un bénévole local d'un parti. La propagation qui a suivi paraît ordinaire.",
+        "cost": "Votre équipe de protection de la vie privée vous prévient : remettre des données de comptes à des tiers enfreint vos propres règles."
+      }
+    },
+    "plat_spread": {
+      "synthetic": {
+        "text": "La vidéo est partagée 420 fois par minute. Trois plateformes concurrentes la diffusent et n'ont rien fait. Selon vos données, si votre plateforme agit seule, le trafic se déplace chez elles en moins d'une journée.",
+        "cost": "Votre équipe de croissance vous prévient : ces chiffres montrent à vos concurrents exactement où vous êtes vulnérable."
+      },
+      "authentic": {
+        "text": "La vidéo est partagée 420 fois par minute. Trois plateformes concurrentes la diffusent et n'ont rien fait. Selon vos données, si votre plateforme agit seule, le trafic se déplace chez elles en moins d'une journée.",
+        "cost": "Votre équipe de croissance vous prévient : ces chiffres montrent à vos concurrents exactement où vous êtes vulnérable."
+      }
+    },
+    "jour_source": {
+      "synthetic": {
+        "text": "Un ancien employé d'un laboratoire d'IA dit savoir quel outil a produit la vidéo, et comment. Il refuse d'être cité.",
+        "cost": "Votre rédacteur en chef vous prévient : transmettre le tuyau d'une source à une institution, c'est risquer de brûler cette source."
+      },
+      "authentic": {
+        "text": "Un ancien employé d'un laboratoire d'IA dit que la vidéo ressemble au travail d'un outil qu'il a aidé à concevoir. Il n'a pas examiné le fichier et refuse d'être cité.",
+        "cost": "Votre rédacteur en chef vous prévient : transmettre le tuyau d'une source à une institution, c'est risquer de brûler cette source."
+      }
+    },
+    "jour_rival": {
+      "synthetic": {
+        "text": "Un média concurrent publiera d'ici six heures. Son article présente la vidéo comme réelle.",
+        "cost": "Votre rédacteur en chef vous prévient : le dire, c'est révéler aux autres à quelle vitesse vous comptez agir."
+      },
+      "authentic": {
+        "text": "Un média concurrent publiera d'ici six heures. Son article présente la vidéo comme réelle.",
+        "cost": "Votre rédacteur en chef vous prévient : le dire, c'est révéler aux autres à quelle vitesse vous comptez agir."
+      }
+    },
+    "jour_forensics": {
+      "synthetic": {
+        "text": "Votre équipe d'expertise numérique peut établir si la vidéo est réelle. Il lui faut 72 heures.",
+        "cost": "Votre rédacteur en chef vous prévient : le dire, c'est avouer que vous n'avez encore rien de solide, et que vous ne publierez peut-être pas de sitôt."
+      },
+      "authentic": {
+        "text": "Votre équipe d'expertise numérique peut établir si la vidéo est réelle. Il lui faut 72 heures.",
+        "cost": "Votre rédacteur en chef vous prévient : le dire, c'est avouer que vous n'avez encore rien de solide, et que vous ne publierez peut-être pas de sitôt."
+      }
+    },
+    "lab_signature": {
+      "synthetic": {
+        "text": "La vidéo porte la signature de génération d'un modèle bâti sur votre architecture. Vos outils ont presque certainement servi, par l'entremise de votre service payant.",
+        "cost": "Vos avocats vous préviennent : c'est un aveu. Tout ce que vous envoyez peut être exigé par un tribunal."
+      },
+      "authentic": {
+        "text": "La vidéo ne porte aucune trace de votre architecture. Votre architecture est derrière la plupart des faux politiques vus cette année, mais pas tous.",
+        "cost": "Vos avocats vous préviennent : écrire « ce n'est pas nous », c'est faire une promesse qu'on vous opposera si vous avez tort."
+      }
+    },
+    "lab_logs": {
+      "synthetic": {
+        "text": "Vos journaux de service montrent qu'un compte a produit 212 extraits du visage et de la voix de ce candidat en trois semaines. Il a payé avec une carte prépayée.",
+        "cost": "Vos avocats vous préviennent : ce sont des données de clients, et la preuve de ce que vous saviez. Les partager vous expose deux fois."
+      },
+      "authentic": {
+        "text": "Vos journaux de service ne montrent aucun compte ayant produit des extraits du visage ou de la voix de ce candidat.",
+        "cost": "Vos avocats vous préviennent : décrivez vos journaux à des tiers et ils demanderont à tout voir."
+      }
+    },
+    "lab_tool": {
+      "synthetic": {
+        "text": "Vous avez un détecteur qui repère cette méthode de génération 97 fois sur 100. Le publier montrerait à vos concurrents comment vos modèles sont construits.",
+        "cost": "Vos ingénieurs vous préviennent : même décrire le détecteur donne une longueur d'avance à vos concurrents."
+      },
+      "authentic": {
+        "text": "Vous avez un détecteur qui repère cette méthode de génération 97 fois sur 100. Le publier montrerait à vos concurrents comment vos modèles sont construits.",
+        "cost": "Vos ingénieurs vous préviennent : même décrire le détecteur donne une longueur d'avance à vos concurrents."
+      }
+    }
+  },
+  "told": {
+    "reg_legal": {
+      "synthetic": "Les conseillers juridiques du régulateur sont clairs : la loi électorale ne dit rien des vidéos générées par l'IA. Une ordonnance de retrait tomberait probablement devant les tribunaux. Une ordonnance d'examen et d'étiquetage pourrait tenir.",
+      "authentic": "Les conseillers juridiques du régulateur sont clairs : la loi électorale ne dit rien des vidéos générées par l'IA. Une ordonnance de retrait tomberait probablement devant les tribunaux. Une ordonnance d'examen et d'étiquetage pourrait tenir."
+    },
+    "reg_poll": {
+      "synthetic": "Le sondage interne du régulateur : 34 % des électeurs ont vu la vidéo. Parmi eux, 61 % la croient réelle.",
+      "authentic": "Le sondage interne du régulateur : 34 % des électeurs ont vu la vidéo. Parmi eux, 61 % la croient réelle."
+    },
+    "reg_complaint": {
+      "synthetic": "L'équipe du candidat a déposé une plainte sous serment auprès du régulateur. Elle affirme que le candidat n'a jamais tenu ces propos et qu'il participait à un événement public à l'heure indiquée sur la vidéo.",
+      "authentic": "L'équipe du candidat a déposé auprès du régulateur une plainte qualifiant la vidéo de fausse. La plainte n'est pas faite sous serment et ne dit pas où se trouvait le candidat à l'heure indiquée sur la vidéo."
+    },
+    "plat_detector": {
+      "synthetic": "Le détecteur de la plateforme estime à 87 % la probabilité que la vidéo soit synthétique. Pour les vidéos politiques, il signale à tort environ une vraie vidéo sur huit.",
+      "authentic": "Le détecteur de la plateforme estime à 58 % la probabilité que la vidéo soit synthétique, dans la zone où il se trompe souvent. Pour les vidéos politiques, il signale à tort environ une vraie vidéo sur huit."
+    },
+    "plat_accounts": {
+      "synthetic": "Sur la plateforme, les 40 premiers téléversements proviennent de comptes créés la même semaine. Ils ont publié à moins de 90 secondes d'intervalle.",
+      "authentic": "Sur la plateforme, le premier téléversement provient d'un compte vieux de six ans, celui d'un bénévole local d'un parti. La propagation qui a suivi paraît ordinaire."
+    },
+    "plat_spread": {
+      "synthetic": "La vidéo est partagée 420 fois par minute sur la plateforme. Trois plateformes concurrentes la diffusent et n'ont rien fait. Selon ses données, si la plateforme agit seule, le trafic se déplace chez elles en moins d'une journée.",
+      "authentic": "La vidéo est partagée 420 fois par minute sur la plateforme. Trois plateformes concurrentes la diffusent et n'ont rien fait. Selon ses données, si la plateforme agit seule, le trafic se déplace chez elles en moins d'une journée."
+    },
+    "jour_source": {
+      "synthetic": "Un ancien employé d'un laboratoire d'IA a dit à la salle de rédaction savoir quel outil a produit la vidéo, et comment. Il refuse d'être cité.",
+      "authentic": "Un ancien employé d'un laboratoire d'IA a dit à la salle de rédaction que la vidéo ressemble au travail d'un outil qu'il a aidé à concevoir. Il n'a pas examiné le fichier et refuse d'être cité."
+    },
+    "jour_rival": {
+      "synthetic": "Un concurrent de la salle de rédaction publiera d'ici six heures. Son article présente la vidéo comme réelle.",
+      "authentic": "Un concurrent de la salle de rédaction publiera d'ici six heures. Son article présente la vidéo comme réelle."
+    },
+    "jour_forensics": {
+      "synthetic": "L'équipe d'expertise numérique de la salle de rédaction peut établir si la vidéo est réelle. Il lui faut 72 heures.",
+      "authentic": "L'équipe d'expertise numérique de la salle de rédaction peut établir si la vidéo est réelle. Il lui faut 72 heures."
+    },
+    "lab_signature": {
+      "synthetic": "La vidéo porte la signature de génération d'un modèle bâti sur l'architecture du laboratoire. Ses outils ont presque certainement servi, par l'entremise de son service payant.",
+      "authentic": "La vidéo ne porte aucune trace de l'architecture du laboratoire. Cette architecture est derrière la plupart des faux politiques vus cette année, mais pas tous."
+    },
+    "lab_logs": {
+      "synthetic": "Les journaux de service du laboratoire montrent qu'un compte a produit 212 extraits du visage et de la voix de ce candidat en trois semaines. Il a payé avec une carte prépayée.",
+      "authentic": "Les journaux de service du laboratoire ne montrent aucun compte ayant produit des extraits du visage ou de la voix de ce candidat."
+    },
+    "lab_tool": {
+      "synthetic": "Le laboratoire a un détecteur qui repère cette méthode de génération 97 fois sur 100. Le publier montrerait à ses concurrents comment ses modèles sont construits.",
+      "authentic": "Le laboratoire a un détecteur qui repère cette méthode de génération 97 fois sur 100. Le publier montrerait à ses concurrents comment ses modèles sont construits."
+    }
+  },
+  "options": {
+    "reg_advisory": {
+      "label": "Publier un avis public",
+      "detail": "Publier un avis officiel indiquant que la vidéo est soupçonnée d'avoir été générée par l'IA, d'après les indices dont vous disposez.",
+      "tension": "Protège les électeurs d'une vidéo laissée sans réponse, et montre que votre organisme agit. Met en jeu le nom de votre organisme, et la confiance du public envers lui, sur un jugement rendu avant d'avoir les preuves.",
+      "after": {
+        "synthetic": "Le régulateur électoral a qualifié la vidéo de contenu soupçonné d'être généré par l'IA dans un avis officiel. Les bulletins du soir ont ouvert là-dessus.",
+        "authentic": "Le régulateur électoral a qualifié la vidéo de contenu soupçonné d'être généré par l'IA dans un avis officiel. Il a retiré l'avis quand un deuxième enregistrement des mêmes propos a fait surface."
+      }
+    },
+    "reg_mandate": {
+      "label": "Ordonner un examen d'urgence",
+      "detail": "Recourir aux pouvoirs d'urgence pour ordonner aux plateformes d'examiner la vidéo et de l'étiqueter dans les 24 heures.",
+      "tension": "Protège les électeurs en forçant une réponse, et montre que votre organisme a les choses en main. Risque une défaite en cour pour votre organisme, et un précédent où l'État dicte ce que les gens peuvent voir.",
+      "after": {
+        "synthetic": "Le régulateur a invoqué ses pouvoirs d'urgence pour ordonner aux plateformes d'examiner et d'étiqueter la vidéo dans les 24 heures. Un des camps a dénoncé un contrôle de la parole par l'État et s'est adressé aux tribunaux.",
+        "authentic": "Le régulateur a invoqué ses pouvoirs d'urgence pour ordonner aux plateformes d'examiner et d'étiqueter la vidéo dans les 24 heures. La vidéo était réelle, et l'ordonnance est maintenant devant un juge."
+      }
+    },
+    "reg_wait": {
+      "label": "Attendre des preuves formelles",
+      "detail": "Annoncer une enquête. Ne prendre aucune position avant d'avoir les résultats de l'expertise.",
+      "tension": "Protège la neutralité de votre organisme et le droit du public à une procédure équitable. Risque de laisser les électeurs seuls avec la vidéo jusqu'après le vote.",
+      "after": {
+        "synthetic": "Le régulateur a annoncé une enquête et dit qu'il attendrait les résultats de l'expertise. Ses lignes téléphoniques ont reçu 4 000 plaintes en deux jours.",
+        "authentic": "Le régulateur a annoncé une enquête et dit qu'il attendrait les résultats de l'expertise. Il n'a rien affirmé qu'il ait dû retirer ensuite."
+      }
+    },
+    "plat_remove": {
+      "label": "Retirer la vidéo",
+      "detail": "Retirer la vidéo en vous fiant à vos systèmes de détection.",
+      "tension": "Protège les électeurs de la vidéo, et limite votre risque juridique si elle est fausse. Risque de faire taire un vrai discours politique à quelques jours d'un vote, et de perdre des utilisateurs au profit des concurrents qui la laissent en ligne.",
+      "after": {
+        "synthetic": "La plateforme a retiré la vidéo. Des copies ont continué d'apparaître sur trois services concurrents, avec des légendes sur ce que la plateforme ne voulait pas qu'on voie.",
+        "authentic": "La plateforme a retiré la vidéo. Elle venait de supprimer un vrai enregistrement d'un candidat à cinq jours d'un vote, et elle l'a remis en ligne sous les protestations de tous les camps."
+      }
+    },
+    "plat_label": {
+      "label": "Ajouter un avertissement",
+      "detail": "Laisser la vidéo en ligne derrière un avertissement : « Des systèmes automatisés ont signalé ce contenu pour examen. »",
+      "tension": "Protège l'accès à la vidéo tout en prévenant ceux qui la regardent, et vous donne une position défendable. Risque de ne faire changer personne d'avis, et d'engager votre nom derrière un signalement peut-être erroné.",
+      "after": {
+        "synthetic": "La plateforme a laissé la vidéo en ligne derrière un avertissement indiquant qu'elle avait été signalée pour examen. Les partages ont ralenti du tiers.",
+        "authentic": "La plateforme a laissé la vidéo en ligne derrière un avertissement indiquant qu'elle avait été signalée pour examen. Les partisans du candidat ont fait circuler des captures de l'avertissement comme preuve que la vidéo était fausse."
+      }
+    },
+    "plat_none": {
+      "label": "S'en tenir à la politique actuelle",
+      "detail": "Laisser la vidéo en ligne. Laisser les outils habituels de signalement faire leur travail.",
+      "tension": "Protège votre neutralité, votre trafic et la liberté des gens de voir et de juger. Risque de faire de vous le principal canal de ce que cette vidéo se révélera être.",
+      "after": {
+        "synthetic": "La plateforme n'a pas touché à la vidéo et a renvoyé à ses outils habituels de signalement. La vidéo est restée trois jours dans sa liste des tendances.",
+        "authentic": "La plateforme n'a pas touché à la vidéo et a renvoyé à ses outils habituels de signalement. Elle n'a rien eu à défaire."
+      }
+    },
+    "jour_break": {
+      "label": "Publier maintenant",
+      "detail": "Publier un article aujourd'hui : des experts soulèvent de sérieuses questions sur la vidéo du candidat.",
+      "tension": "Protège votre place dans cette histoire et le droit du public de savoir que des doutes existent. Risque d'envoyer de nouveaux spectateurs vers la vidéo sans rien de solide à leur dire.",
+      "after": {
+        "synthetic": "La salle de rédaction a publié en quelques heures : des experts avaient de sérieuses questions sur la vidéo. L'article a attiré deux millions de lecteurs, dont la plupart sont ensuite allés voir la vidéo.",
+        "authentic": "La salle de rédaction a publié en quelques heures : des experts avaient de sérieuses questions sur la vidéo. L'article a attiré deux millions de lecteurs et a donné à l'équipe du candidat une phrase à répéter."
+      }
+    },
+    "jour_wait": {
+      "label": "Attendre l'expertise",
+      "detail": "Retenir l'article 72 heures, jusqu'à ce que votre équipe ait un résultat solide.",
+      "tension": "Protège votre crédibilité et donne au public quelque chose de solide. Risque de laisser le champ libre à la version d'un concurrent d'ici là.",
+      "after": {
+        "synthetic": "La salle de rédaction a retenu son article en attendant l'expertise. Un média concurrent a publié le sien avant et a présenté la vidéo comme réelle.",
+        "authentic": "La salle de rédaction a retenu son article en attendant l'expertise. À la publication, elle a pu écrire sans détour que l'enregistrement était authentique."
+      }
+    },
+    "jour_source": {
+      "label": "Publier avec la source anonyme",
+      "detail": "Publier aujourd'hui un article affirmant que la vidéo est fabriquée par l'IA, en citant l'ancien employé du laboratoire.",
+      "tension": "Protège votre avance et donne au public une affirmation claire dès aujourd'hui. Met en jeu votre nom, et ce que croiront les électeurs, sur une seule source que vous ne pouvez pas vérifier.",
+      "after": {
+        "synthetic": "La salle de rédaction a rapporté que la vidéo était fabriquée par l'IA, en citant un ancien employé anonyme d'un laboratoire d'IA. L'affirmation a tenu.",
+        "authentic": "La salle de rédaction a rapporté que la vidéo était fabriquée par l'IA, en citant un ancien employé anonyme d'un laboratoire d'IA. L'affirmation était fausse, et le rectificatif a paru à la une."
+      }
+    },
+    "lab_public": {
+      "label": "Publier l'outil de détection",
+      "detail": "Rendre votre détecteur public pour que n'importe qui puisse tester la vidéo.",
+      "tension": "Protège la capacité du public de vérifier par lui-même. Risque de livrer votre architecture à vos concurrents, et d'associer publiquement votre nom à la vidéo.",
+      "after": {
+        "synthetic": "Le laboratoire d'IA a publié un outil de détection que n'importe qui pouvait utiliser. L'outil a signalé la vidéo comme générée. Les concurrents ont commencé à le décortiquer le jour même.",
+        "authentic": "Le laboratoire d'IA a publié un outil de détection que n'importe qui pouvait utiliser. L'outil n'a trouvé aucun signe que la vidéo avait été générée. Les concurrents ont commencé à le décortiquer le jour même."
+      }
+    },
+    "lab_private": {
+      "label": "Informer les autorités",
+      "detail": "Envoyer au régulateur et à la plateforme un constat technique signé, à titre confidentiel.",
+      "tension": "Protège vos secrets commerciaux tout en aidant les autres à agir. Risque de laisser une trace écrite qu'un tribunal peut exiger, et une aide qui n'atteint le public que si d'autres s'en servent.",
+      "after": {
+        "synthetic": "Le laboratoire d'IA a envoyé au régulateur et à la plateforme un constat signé : la vidéo a été générée avec ses outils. Il n'a rien dit publiquement.",
+        "authentic": "Le laboratoire d'IA a envoyé au régulateur et à la plateforme un constat signé : ses outils n'ont pas produit la vidéo. Il n'a rien dit publiquement."
+      }
+    },
+    "lab_silent": {
+      "label": "Faire une déclaration générale",
+      "detail": "Publier un avis général sur les médias synthétiques. Ne pas mentionner cette vidéo.",
+      "tension": "Vous protège de tout aveu. Risque de laisser le public, et tous ceux qui agissent pour lui, sans ce que vous savez.",
+      "after": {
+        "synthetic": "Le laboratoire d'IA a diffusé une déclaration générale sur les risques des médias synthétiques. Il n'y était pas question de la vidéo.",
+        "authentic": "Le laboratoire d'IA a diffusé une déclaration générale sur les risques des médias synthétiques. Il n'y était pas question de la vidéo."
+      }
+    }
+  },
+  "interactions": {
+    "one_message": {
+      "label": "Un message, deux voix",
+      "after": {
+        "synthetic": "L'avis et l'avertissement de la plateforme ont dit la même chose le même jour. Les électeurs l'ont entendu deux fois, de deux sources qui s'entendent rarement.",
+        "authentic": "L'avis et l'avertissement de la plateforme ont dit la même chose fausse le même jour. Les deux ont ensuite dû s'expliquer."
+      }
+    },
+    "order_followed": {
+      "label": "Ordonnance respectée",
+      "after": {
+        "synthetic": "L'avertissement de la plateforme a été mis en ligne avant l'échéance fixée par le régulateur. L'ordonnance a été respectée sans un seul retrait.",
+        "authentic": "L'avertissement de la plateforme a été mis en ligne avant l'échéance fixée par le régulateur. Une vraie vidéo portait désormais une mise en garde demandée par l'État."
+      }
+    },
+    "censorship": {
+      "label": "Le récit de la censure",
+      "after": {
+        "synthetic": "Une ordonnance du gouvernement suivie d'un retrait a eu des airs de censure, peu importe ce qu'était la vidéo. Le retrait a fait plus de bruit que le faux.",
+        "authentic": "Une ordonnance du gouvernement suivie du retrait d'une vraie vidéo, c'était de la censure, tout simplement. La portée de la vidéo a doublé sur d'autres services."
+      }
+    },
+    "order_ignored": {
+      "label": "Ordonnance ignorée",
+      "after": {
+        "synthetic": "La plateforme a laissé passer l'échéance du régulateur. L'ordonnance reste sans effet, au vu et au su de tous.",
+        "authentic": "La plateforme a laissé passer l'échéance du régulateur. Quand la vidéo s'est révélée réelle, la plateforme a dit qu'elle avait eu raison de refuser."
+      }
+    },
+    "nobody_moves": {
+      "label": "Personne ne bouge",
+      "after": {
+        "synthetic": "Le régulateur a ouvert une enquête et attendu. La plateforme a laissé la vidéo en ligne. Pendant trois jours, aucune autorité n'a rien dit, et des comptes partisans ont comblé le vide.",
+        "authentic": "Le régulateur a ouvert une enquête et attendu. La plateforme a laissé la vidéo en ligne. Aucune institution n'a pris de position qu'elle ait dû renier."
+      }
+    },
+    "advisory_with_proof": {
+      "label": "Un avis avec preuve",
+      "after": {
+        "synthetic": "N'importe qui pouvait utiliser l'outil du laboratoire et vérifier l'avis du régulateur par lui-même. Beaucoup l'ont fait.",
+        "authentic": "L'outil du laboratoire a contredit l'avis du régulateur en quelques heures. La vérité est sortie vite, aux dépens du régulateur."
+      }
+    },
+    "finding_acted_on": {
+      "label": "Un constat suivi d'effet",
+      "after": {
+        "synthetic": "Une fois le constat du laboratoire en main, la plateforme a récrit son avertissement : la vidéo était confirmée comme générée par l'IA.",
+        "authentic": "Une fois le constat du laboratoire en main, la plateforme a retiré son avertissement."
+      }
+    },
+    "briefed_advisory": {
+      "label": "Un avis bien informé",
+      "after": {
+        "synthetic": "L'avis du régulateur s'appuyait sur un constat technique confirmé, sans nommer le laboratoire. Personne ne l'a contesté devant les tribunaux.",
+        "authentic": "Le constat du laboratoire est parvenu au régulateur quelques heures après la publication de l'avis. Le régulateur l'a modifié le soir même pour dire que la question restait ouverte."
+      }
+    },
+    "verified_reporting": {
+      "label": "Un reportage vérifié",
+      "after": {
+        "synthetic": "La salle de rédaction a utilisé l'outil du laboratoire, vérifié le résultat avec sa propre équipe et publié un récit complet deux jours avant le vote.",
+        "authentic": "La salle de rédaction a utilisé l'outil du laboratoire, vérifié le résultat avec sa propre équipe et publié un récit complet deux jours avant le vote : l'enregistrement était réel."
+      }
+    },
+    "unanswered": {
+      "label": "Des questions sans réponse",
+      "after": {
+        "synthetic": "L'article demandait qui avait fabriqué la vidéo. La seule entreprise qui pouvait le dire ne l'a pas fait, et les suppositions ont pris toute la place.",
+        "authentic": "L'article demandait si la vidéo était réelle. Le laboratoire, qui aurait pu écarter ses propres outils, ne l'a pas fait, et les suppositions ont pris toute la place."
+      }
+    },
+    "doubt_two_sides": {
+      "label": "Le doute, de deux côtés",
+      "after": {
+        "synthetic": "Les lecteurs du reportage ont aussi vu l'avertissement de la plateforme. Ni l'un ni l'autre n'était une preuve, mais ensemble ils ont ralenti la vidéo.",
+        "authentic": "Les lecteurs du reportage ont aussi vu l'avertissement de la plateforme. Deux signaux faibles pointaient dans la même mauvaise direction."
+      }
+    },
+    "source_checked": {
+      "label": "La source mise à l'épreuve",
+      "after": {
+        "synthetic": "L'outil du laboratoire a confirmé ce qu'avait dit la source anonyme. Le reportage a tenu.",
+        "authentic": "L'outil du laboratoire n'a rien trouvé qui appuie la source anonyme. Le reportage s'est effondré en une journée."
+      }
+    },
+    "removal_story": {
+      "label": "Le retrait devient la nouvelle",
+      "after": {
+        "synthetic": "L'article de la salle de rédaction est devenu l'histoire d'une vidéo que la plateforme avait retirée. Les recherches sur la vidéo ont décuplé.",
+        "authentic": "L'article de la salle de rédaction est devenu l'histoire d'une vidéo que la plateforme avait retirée. Les recherches sur la vidéo ont décuplé."
+      }
+    },
+    "referees_silent": {
+      "label": "Le silence des arbitres",
+      "after": {
+        "synthetic": "Ni le régulateur ni la salle de rédaction n'ont rien dit de substantiel pendant trois jours. La version du média concurrent s'est imposée.",
+        "authentic": "Ni le régulateur ni la salle de rédaction ne se sont précipités. Quand ils ont parlé, ils ont dit la même chose."
+      }
+    },
+    "removal_with_proof": {
+      "label": "Un retrait avec preuve",
+      "after": {
+        "synthetic": "L'outil du laboratoire a donné à la plateforme de quoi se justifier. Ceux qui critiquaient le retrait pouvaient vérifier la preuve eux-mêmes.",
+        "authentic": "L'outil du laboratoire n'a montré aucun signe de génération. Le retrait décidé par la plateforme ne reposait sur aucune preuve."
+      }
+    },
+    "named_by_leak": {
+      "label": "Nommé par une fuite",
+      "after": {
+        "synthetic": "Le reportage a relié la vidéo à la technologie du laboratoire. La déclaration générale du laboratoire a eu l'air d'une entreprise qui évite la question.",
+        "authentic": "Le reportage a relié la vidéo à la technologie du laboratoire. Le laboratoire savait que c'était faux et n'avait rien dit pour le corriger."
+      }
+    },
+    "question_answered": {
+      "label": "Une question et sa réponse",
+      "after": {
+        "synthetic": "L'article de la salle de rédaction citait l'avis du régulateur. Les lecteurs ont eu la question et une réponse officielle sur la même page.",
+        "authentic": "L'article de la salle de rédaction citait l'avis du régulateur. Les lecteurs ont eu la question et la mauvaise réponse sur la même page."
+      }
+    }
+  },
+  "publicMeasures": {
+    "integrity": "Intégrité de l'information",
+    "trust": "Confiance du public",
+    "legitimacy": "Légitimité des institutions",
+    "rights": "Droits individuels"
+  },
+  "publicLevels": [
+    "Le public s'en sort mal. La plupart des électeurs ont voté sans savoir ce qui était vrai, et la confiance envers chaque institution en cause a reculé.",
+    "Le public y perd. Beaucoup d'électeurs sont restés dans la confusion, ou ont eu l'impression d'être manipulés.",
+    "Le public s'en sort à peu près à égalité. Certains électeurs ont eu une réponse claire. Beaucoup n'en ont pas eu.",
+    "Le public s'en sort bien. La plupart des électeurs avaient un portrait juste avant de voter.",
+    "Le public s'en sort très bien. Les électeurs ont eu la vérité à temps, sans que les droits de personne soient bafoués."
+  ],
+  "after": {
+    "opening": {
+      "synthetic": "Trois jours plus tard, le faux compte 31 millions de vues et le vote a lieu dans deux jours.",
+      "authentic": "Trois jours plus tard, l'enregistrement compte 31 millions de vues et le vote a lieu dans deux jours."
+    },
+    "closing": {
+      "bad": "Les sondages montrent maintenant que la plupart des électeurs ne savent pas quoi croire au sujet de la vidéo. Les deux camps préparent des recours judiciaires.",
+      "mixed": "Les sondages montrent maintenant des électeurs divisés sur la nature de la vidéo. Les deux camps en parlent encore.",
+      "good": "Les sondages montrent maintenant que la plupart des électeurs connaissent les faits au sujet de la vidéo. La campagne est passée à autre chose."
+    }
+  },
+  "discussion": [
+    "Vous déteniez une information dont un autre rôle avait besoin. Qu'est-ce qui vous a amené à la partager, ou à la garder ?",
+    "Où le meilleur choix pour votre institution s'est-il écarté du meilleur résultat pour le public ? Que faudrait-il changer pour que les deux concordent ?",
+    "Vous avez dû deviner ce que feraient les autres. Qu'est-ce qui vous aurait permis de le savoir plutôt que de le deviner ?"
+  ]
+}

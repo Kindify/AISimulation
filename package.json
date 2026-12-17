@@ -9,9 +9,11 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "balance": "vite-node scripts/balance-report.mjs",
+    "balance": "vite-node scripts/balance-report.mjs && vite-node scripts/balance-v2.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "validate": "node scripts/validate-scenarios.mjs"
+    "validate": "node scripts/validate-scenarios.mjs && vite-node scripts/validate-scenarios-v2.mjs",
+    "v2:samples": "vite-node scripts/v2-samples.mjs",
+    "v2:mocks": "vite-node scripts/v2-mocks.mjs"
   },
   "dependencies": {
     "i18next": "^26.3.1",

@@ -9,9 +9,11 @@ import { biasForSlider, isPacingGameOver, INITIAL_PACING_STATE, pacingArchetype 
 
 describe("engine purity", () => {
   it("imports no React and touches no browser API", () => {
-    const dir = new URL("../src/engine/", import.meta.url);
-    for (const file of readdirSync(dir)) {
-      const src = readFileSync(new URL(file, dir), "utf8");
+    const top = new URL("../src/engine/", import.meta.url);
+    const v2 = new URL("v2/", top);
+    const files = [top, v2].flatMap(dir => readdirSync(dir, { withFileTypes: true }).filter(e => e.isFile()).map(e => new URL(e.name, dir)));
+    for (const file of files) {
+      const src = readFileSync(file, "utf8");
       expect(src, file).not.toMatch(/from ["'](react|i18next|\.\.\/i18n|\.\.\/scenarios["']|\.\.\/pacing["'])|window\.|document\.|localStorage|navigator\.|import\.meta/);
     }
   });
